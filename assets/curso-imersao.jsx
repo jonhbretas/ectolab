@@ -37,7 +37,7 @@ function App() {
   ];
 
   const galeriaMasonry = [
-    { src: '/images/imersao/imersao08.webp', legenda: 'Vivência em ambiente hoteleiro' },
+    { src: '/images/imersao/imersao08.webp', legenda: 'Vivências do curso' },
     { src: '/images/imersao/imersao10.webp', legenda: 'Oficinas e debates' },
     { src: '/images/imersao/imersao11.webp', legenda: 'Pesquisa com Vega Teste' },
     { src: '/images/imersao/imersao12.webp', legenda: 'Atividades coletivas' },
@@ -60,7 +60,7 @@ function App() {
               </h1>
               <p className="lede" style={{ marginTop: 24 }}>
                 Um final de semana imersivo no holopensene de ectoplasmologia e paracirurgia.
-                São 27 horas de atividades contínuas em ambiente hoteleiro, acompanhando as pesquisas mais recentes da especialidade.
+                São 27 horas de atividades contínuas, acompanhando as pesquisas mais recentes da especialidade.
               </p>
 
               <div style={{ marginTop: 32, position: 'relative', paddingBottom: '56.25%', height: 0, overflow: 'hidden', borderRadius: 'var(--r-lg)', border: '1px solid var(--line)' }}>
@@ -83,7 +83,7 @@ function App() {
                 <h3 className="h3" style={{ color: 'var(--ink)', marginBottom: 16 }}>Garantir Vaga com Desconto</h3>
                 <p style={{ fontSize: 14.5, color: 'var(--ink-2)', marginBottom: 24, lineHeight: 1.6 }}>
                   Aproveite nossos lotes promocionais para adquirir sua vaga com desconto.
-                  O curso é imersivo, dentro de hotel e conta com participação de 30 voluntários para que o evento possa acontecer.
+                  O curso é imersivo e conta com participação de 30 voluntários para que o evento possa acontecer.
                 </p>
                 <div className="col gap-16" style={{ borderTop: '1px solid rgba(0,0,0,0.1)', paddingTop: 24 }}>
                   {[
@@ -91,6 +91,7 @@ function App() {
                     ['Data', '19, 20 e 21 de Março de 2027'],
                     ['Duração', '27 Horas'],
                     ['Vagas', 'Até 80 Alunos'],
+                    ['Hospedagem', 'Não inclusa'],
                   ].map(([k, v]) => (
                     <div key={k} className="flex between" style={{ borderBottom: '1px dashed rgba(0,0,0,0.1)', paddingBottom: 12 }}>
                       <span className="specimen" style={{ color: 'var(--ink-2)' }}>{k}</span>
@@ -105,7 +106,7 @@ function App() {
                 </div>
                 <div className="col gap-12" style={{ marginTop: 24 }}>
                   <a href="https://store.conscienciologia.org.br/sku/311521/" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }}>Participar Presencial <span className="arrow">→</span></a>
-                  <a href="https://store.conscienciologia.org.br/sku/311520/" className="btn btn-ghost" style={{ width: '100%', justifyContent: 'center' }}>Participar Online <span className="arrow">→</span></a>
+                  <a href="https://store.conscienciologia.org.br/curso/11-imersao-parambulatorial-online" className="btn btn-ghost" style={{ width: '100%', justifyContent: 'center' }}>Participar Online <span className="arrow">→</span></a>
                 </div>
               </div>
             </div>
@@ -392,7 +393,7 @@ function App() {
             <a href="https://store.conscienciologia.org.br/sku/311521/" className="btn btn-primary" style={{ background: 'var(--ink)', color: 'var(--white)' }}>
               Participar Presencial <span className="arrow">→</span>
             </a>
-            <a href="https://store.conscienciologia.org.br/sku/311520/" className="btn btn-ghost" style={{ background: 'var(--white)', borderColor: 'var(--ink)', color: 'var(--ink)' }}>
+            <a href="https://store.conscienciologia.org.br/curso/11-imersao-parambulatorial-online" className="btn btn-ghost" style={{ background: 'var(--white)', borderColor: 'var(--ink)', color: 'var(--ink)' }}>
               Participar Online <span className="arrow">→</span>
             </a>
           </div>

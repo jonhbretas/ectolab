@@ -1,0 +1,26 @@
+{
+  "date": "2027-08-13",
+  "durationDays": 2,
+  "title": "Chamada de Trabalhos · VI Encontro de Enciclopedistas da Conscienciologia",
+  "status": "Inscrições Abertas",
+  "card": {
+    "category": "artigo",
+    "tag": "Chamada de Trabalhos",
+    "description": "Valor Evolutivo da Enciclopédia da Conscienciologia — Integrando Agendas, Fortalecendo Vínculos. ENCYCLOSSAPIENS e ECTOLAB convidam pesquisadores a submeterem artigos (até 4.500 palavras) até 31/01/2027 para neologus@encyclossapiens.org. Resultado até 07/02/2027; trabalhos selecionados serão publicados na revista Neologus.",
+    "location": "ENCYCLOSSAPIENS · Foz do Iguaçu - PR",
+    "time": "Submissão até 31/01/2027"
+  },
+  "inscricao": {
+    "free": true,
+    "href": "https://encyclossapiens.org",
+    "buttonLabel": "Ver template e submeter"
+  },
+  "destaque": {
+    "featured": true,
+    "featuredStyle": "highlight",
+    "pinHome": true,
+    "homeOrdem": 1,
+    "tituloHome": "Chamada de Trabalhos · VI Encontro de Enciclopedistas",
+    "tipoHome": "CHAMADA DE TRABALHOS · ATÉ 31/01/2027"
+  }
+}

@@ -20,6 +20,7 @@ const CURSOS_DB = {
     desc: "Estude os fundamentos do ectoplasma, ampliando a compreensão sobre a substância e os parafenômenos. Apresenta utilidades práticas e técnicas de ativação.",
     obj: ["Breve histórico sobre o ectoplasma.", "Conceituar e explicar parafenômenos ectoplásmicos.", "Apresentar técnicas ectoplásmicas interassistenciais.", "A importância da homeostase ao ectoplasta."],
     info: [["Acesso", "Imediato"], ["Modalidade", "Online / EaD"], ["Professor", "Marcelo Silva"], ["Valor", "R$ 75,00"]],
+    link: "https://store.conscienciologia.org.br/curso/curso-livre-aplicacoes-praticas-da-ectoplasmia",
     verbete: "A interação paracirurgia-megafraternidade deflagra a tendência evolutiva de a consciência mais homeostática, interessar-se pela interassistência fraterna. — Verbete Interação Paracirurgia-Megafraternidade",
     depoimentos: [
       { a: "Alexandre Lopes", t: "Muito bom. Parabéns pela bela explanação." },
@@ -59,6 +60,7 @@ const CURSOS_DB = {
     desc: "Amplie o autoconhecimento estudando as vidas passadas para investigar as origens do próprio parapsiquismo. Aborda também a fitoectoplasmia e a morfogenia extrafísica.",
     obj: ["Compreensão da origem da ectoplasmia.", "Tipos de ectoplastas.", "Fitoectoplasmia.", "Morfogenia de Ambientes Extrafísicos."],
     info: [["Acesso", "Imediato"], ["Modalidade", "Online / EaD"], ["Professora", "Dayane Rossa"], ["Valor", "R$ 75,00"]],
+    link: "https://store.conscienciologia.org.br/curso/curso-livre-raizes-da-ectoplasmia",
     depoimentos: [{ a: "Jussara Ramos", t: "Aula bem esclarecedora, Dayane! Obrigada!" }]
   },
   'forum': {

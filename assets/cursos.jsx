@@ -11,7 +11,7 @@ const DESTAQUES = [
   },
   {
     t: 'Imersão Parambulatorial',
-    desc: 'Maratona ectoplásmica de 27 horas em ambiente hoteleiro. Presencial e online — 19 a 21/mar/2027.',
+    desc: 'Maratona ectoplásmica de 27 horas. Presencial e online — 19 a 21/mar/2027.',
     link: '/pages/curso-imersao.html',
     tag: '◆ Destaque · Híbrido',
     tagClass: 'tag gold',
@@ -32,7 +32,7 @@ const CURSOS = [
     items: [
       {
         t: 'Imersão Parambulatorial',
-        desc: 'Maratona ectoplásmica de 27 horas em ambiente hoteleiro. Disponível presencial e online — 19 a 21/mar/2027.',
+        desc: 'Maratona ectoplásmica de 27 horas. Disponível presencial e online — 19 a 21/mar/2027.',
         link: '/pages/curso-imersao.html',
         tag: '◆ Destaque · Híbrido',
         tagClass: 'tag gold',
