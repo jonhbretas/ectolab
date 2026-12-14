@@ -152,7 +152,7 @@ function Cosmoetica() {
             "O Código Grupal de Cosmoética constitui técnica interassistencial avançada, instrumento coletivo 
             de efeitos individuais qualificador dos esforços de intermissivistas na consecução sinérgica da maxiproéxis grupal."
           </p>
-          <cite className="specimen" style={{ color: 'var(--orange-soft)' }}>— Verbete Código Pessoal de Cosmoética, p. 7</cite>
+          <cite className="specimen" style={{ color: 'var(--orange-soft)' }}>— Verbete Código Grupal de Cosmoética, p. 7</cite>
         </blockquote>
       </div>
     </section>

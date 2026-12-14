@@ -26,7 +26,7 @@ const DIP_LOCATIONS = {
     name: "Curitiba (PR)", title: "DIP em Curitiba (PR)", vagas: "Somente 40 vagas",
     dates: ["27/02/2026", "27/03/2026", "24/04/2026", "29/05/2026", "26/06/2026", "31/07/2026", "28/08/2026", "18/09/2026", "30/10/2026", "27/11/2026"], time: "18h30 – 22h00",
     local: "Ed. Gallery, Rua Visconde de Nácar, 1505, Piso L – Centro, Curitiba / PR",
-    price: "R$ 95,00", link: "store.conscienciologia.org.br"
+    price: "R$ 95,00", link: "store.conscienciologia.org.br/?produto=cursos&q=dinamica+curitiba"
   },
   floripa: {
     name: "Florianópolis (SC)", title: "DIP em Florianópolis (SC)", vagas: "Poucas vagas",

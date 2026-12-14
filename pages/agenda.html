@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="canonical" href="https://ectolab.org/pages/agenda.html" />
-  <title>Agenda 2026 · Ectolab</title>
+  <title>Agenda · Ectolab</title>
   <meta name="description" content="Agenda anual completa da Ectolab — Campos paracirúrgicos, tertúlias, cursos, imersões e simpósios. Separada por mês, com filtros por categoria e período." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="/assets/inner.css" />
   <style>
     /* ============================================================
-       AGENDA 2026 — local styles
+       AGENDA — local styles
        ============================================================ */
 
     /* Category accent colors */
@@ -681,7 +681,7 @@
     <section class="page-hero">
       <div class="wrap">
         <div class="breadcrumb">
-          <a href="/index.html">Ectolab</a><span class="sep">◆</span><a href="/pages/atividades.html">Atividades</a><span class="sep">◆</span><span>Agenda 2026</span>
+          <a href="/index.html">Ectolab</a><span class="sep">◆</span><a href="/pages/atividades.html">Atividades</a><span class="sep">◆</span><span>Agenda</span>
         </div>
         <div class="page-hero__inner">
           <div>
@@ -691,13 +691,13 @@
               só <em style="font-style:italic;color:var(--orange-2);font-weight:500">lugar.</em>
             </h1>
             <p class="lede" style="margin-top:24px;max-width:600px">
-              Todos os nossos Cursos e Atividades de 2026 —
+              Todos os nossos Cursos e Atividades —
               organizados mês a mês. Use os filtros para encontrar o que procura por
               <strong>categoria</strong> e por <strong>período</strong>.
             </p>
           </div>
           <dl class="meta-grid">
-            <div><dt>Atividades no ano</dt><dd id="hero-total">—</dd></div>
+            <div><dt>Atividades no período</dt><dd id="hero-total">—</dd></div>
             <div><dt>Dinâmicas Parapsíquicas</dt><dd>Semanais</dd></div>
             <div><dt>Atividades Gratuitas</dt><dd id="hero-free">—</dd></div>
             <div><dt>Sede da Ectolab </dt><dd>Foz do Iguaçu</dd></div>
@@ -747,8 +747,7 @@
           <div class="controls-row">
             <span class="controls-label">Ano</span>
             <div class="year-tabs" id="yearTabs" role="group" aria-label="Selecionar ano">
-              <button type="button" class="year-tab on" data-year="2026">2026 <span class="yc">0</span></button>
-              <button type="button" class="year-tab" data-year="2027">2027 <span class="yc">0</span><span class="soon">Próximo</span></button>
+              <!-- Abas geradas em runtime a partir dos eventos (ver script no fim da página) -->
             </div>
           </div>
 
@@ -849,7 +848,7 @@
             <h2>Agosto</h2><span class="yr">2027</span>
             <span class="mcount"><b>0</b> atividades</span>
           </div>
-          <a class="agenda-row" data-cat="artigo" data-month="ago" data-slug="2027-08-13-chamada-de-trabalhos-vi-encontro-de-enciclopedistas-da-conscienciologia" href="https://encyclossapiens.org">
+          <a class="agenda-row" data-cat="artigo" data-month="ago" data-slug="2027-08-13-chamada-de-trabalhos-vi-encontro-de-enciclopedistas-da-conscienciologia" href="https://encyclossapiens.org/atividades/encontro-de-enciclopedistas/">
             <div class="agenda-row__date"><strong>13–15</strong><span>SEX–DOM</span></div>
             <div class="agenda-row__body">
               <div class="agenda-row__labels"><span class="agenda-tag artigo">Chamada de Trabalhos</span><span class="state open">Inscrições Abertas</span></div>
@@ -898,7 +897,7 @@
       const monthBlocks = Array.from(document.querySelectorAll('.month-block'));
       const catChips = Array.from(document.querySelectorAll('.cat-chip'));
       const monthPills = Array.from(document.querySelectorAll('.month-pill'));
-      const yearTabs = Array.from(document.querySelectorAll('.year-tab'));
+      const yearTabsEl = document.getElementById('yearTabs');
       const featBtns = Array.from(document.querySelectorAll('.feat'));
 
       // Destaque: remove em runtime os eventos cuja data já passou (mesmo
@@ -925,8 +924,14 @@
       const resetBtn = document.getElementById('resetBtn');
       const controls = document.getElementById('controls');
 
-      const state = { year: '2026', cat: 'all', month: 'all' };
-      const pastMonths = { '2026': ['jan','fev','mar','abr','mai'] };
+      // Anos: só os que têm eventos (ano sem evento não aparece). Por padrão
+      // mostra o primeiro ano com eventos e os seguintes até somar
+      // MIN_EVENTOS atividades (ou acabarem os anos).
+      const MIN_EVENTOS = 8;
+      const monthKeys = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+      const now = new Date();
+      const currentYear = String(now.getFullYear());
+      const pastMonths = { [currentYear]: monthKeys.slice(0, now.getMonth()) };
 
       function yearRows(year) {
         const out = [];
@@ -934,17 +939,38 @@
         return out;
       }
 
-      // Year tab totals
-      yearTabs.forEach(t => {
-        const el = t.querySelector('.yc');
-        if (el) el.textContent = yearRows(t.dataset.year).length;
-      });
+      const allYears = Array.from(new Set(
+        monthBlocks.filter(b => b.querySelector('.agenda-row')).map(b => b.dataset.year)
+      )).sort();
+
+      function defaultYears() {
+        const out = [];
+        let total = 0;
+        for (const y of allYears) {
+          out.push(y);
+          total += yearRows(y).length;
+          if (total >= MIN_EVENTOS) break;
+        }
+        return out;
+      }
+
+      yearTabsEl.innerHTML = allYears.map(y =>
+        '<button type="button" class="year-tab" data-year="' + y + '" aria-pressed="false">' + y +
+        ' <span class="yc">' + yearRows(y).length + '</span></button>'
+      ).join('');
+      const yearTabs = Array.from(yearTabsEl.querySelectorAll('.year-tab'));
+
+      const state = { years: defaultYears(), cat: 'all', month: 'all' };
+      const inYears = y => state.years.indexOf(y) !== -1;
+      function selectedRows() {
+        return state.years.reduce((acc, y) => acc.concat(yearRows(y)), []);
+      }
 
       function recomputeCounts() {
         const catCounts = { all: 0 };
         const monthCounts = {};
         monthBlocks.forEach(b => {
-          if (b.dataset.year !== state.year) return;
+          if (!inYears(b.dataset.year)) return;
           b.querySelectorAll('.agenda-row').forEach(r => {
             catCounts.all++;
             catCounts[r.dataset.cat] = (catCounts[r.dataset.cat] || 0) + 1;
@@ -957,7 +983,8 @@
           if (el) el.textContent = n;
           c.hidden = c.dataset.cat !== 'all' && n === 0;
         });
-        const past = pastMonths[state.year] || [];
+        // Meses passados só fazem sentido quando só o ano atual está selecionado.
+        const past = state.years.length === 1 ? (pastMonths[state.years[0]] || []) : [];
         monthPills.forEach(p => {
           if (p.dataset.month === 'all') return;
           const n = monthCounts[p.dataset.month] || 0;
@@ -966,7 +993,7 @@
           p.classList.toggle('is-empty', n === 0);
           p.classList.toggle('is-past', past.indexOf(p.dataset.month) !== -1);
         });
-        const yr = yearRows(state.year);
+        const yr = selectedRows();
         const freeN = yr.filter(r => r.querySelector('.price.free')).length;
         const ht = document.getElementById('hero-total');
         const hf = document.getElementById('hero-free');
@@ -978,7 +1005,7 @@
       function apply() {
         let visible = 0;
         monthBlocks.forEach(b => {
-          const yearOk = b.dataset.year === state.year;
+          const yearOk = inYears(b.dataset.year);
           const monthOk = state.month === 'all' || b.dataset.month === state.month;
           let vis = 0;
           b.querySelectorAll('.agenda-row').forEach(r => {
@@ -991,18 +1018,22 @@
           const cnt = b.querySelector('.mcount b');
           if (cnt) cnt.textContent = vis;
           const marker = b.querySelector('.today-marker');
-          if (marker) marker.style.display = (state.year === '2026' && state.cat === 'all' && (state.month === 'all' || state.month === 'jun')) ? '' : 'none';
+          if (marker) marker.style.display = (inYears(currentYear) && state.cat === 'all' && state.month === 'all') ? '' : 'none';
         });
         document.getElementById('visCount').textContent = visible;
         emptyState.classList.toggle('show', visible === 0);
         resetBtn.hidden = !(state.cat !== 'all' || state.month !== 'all');
       }
 
-      function setYear(year) {
-        state.year = year;
+      function setYears(years) {
+        state.years = years.slice().sort();
         state.month = 'all';
         state.cat = 'all';
-        yearTabs.forEach(x => x.classList.toggle('on', x.dataset.year === year));
+        yearTabs.forEach(x => {
+          const on = inYears(x.dataset.year);
+          x.classList.toggle('on', on);
+          x.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
         monthPills.forEach(x => x.classList.toggle('on', x.dataset.month === 'all'));
         catChips.forEach(x => x.classList.toggle('on', x.dataset.cat === 'all'));
         recomputeCounts();
@@ -1011,7 +1042,9 @@
 
       function scrollToMonth(m) {
         if (m === 'all') return;
-        const target = document.querySelector('.month-block[data-year="' + state.year + '"][data-month="' + m + '"]');
+        const target = state.years
+          .map(y => document.querySelector('.month-block[data-year="' + y + '"][data-month="' + m + '"]'))
+          .find(Boolean);
         if (!target) return;
         const offset = (controls ? controls.offsetHeight : 0) + 90;
         const y = target.getBoundingClientRect().top + window.scrollY - offset;
@@ -1032,12 +1065,20 @@
         scrollToMonth(state.month);
       }));
 
-      yearTabs.forEach(t => t.addEventListener('click', () => setYear(t.dataset.year)));
+      // Abas funcionam como seleção múltipla; sempre fica ao menos um ano.
+      yearTabs.forEach(t => t.addEventListener('click', () => {
+        const y = t.dataset.year;
+        if (inYears(y)) {
+          if (state.years.length > 1) setYears(state.years.filter(x => x !== y));
+        } else {
+          setYears(state.years.concat(y));
+        }
+      }));
 
       featBtns.forEach(f => f.addEventListener('click', () => {
         state.cat = 'all';
         catChips.forEach(x => x.classList.toggle('on', x.dataset.cat === 'all'));
-        setYear(f.dataset.year);
+        if (!inYears(f.dataset.year)) setYears(state.years.concat(f.dataset.year));
         scrollToMonth(f.dataset.month);
       }));
 
@@ -1051,8 +1092,7 @@
       resetBtn.addEventListener('click', reset);
       document.getElementById('emptyReset').addEventListener('click', reset);
 
-      recomputeCounts();
-      apply();
+      setYears(state.years);
 
       // --- Focus on specific event from ?focus=slug ---
       (function focusEvent() {

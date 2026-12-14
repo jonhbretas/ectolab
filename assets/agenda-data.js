@@ -61,7 +61,7 @@ export const eventos = [
     "local": "ENCYCLOSSAPIENS · Foz do Iguaçu - PR",
     "horario": "Submissão até 31/01/2027",
     "detalhe": null,
-    "href": "https://encyclossapiens.org",
+    "href": "https://encyclossapiens.org/atividades/encontro-de-enciclopedistas/",
     "page": null,
     "preco": "Gratuito",
     "precoExtra": null,
