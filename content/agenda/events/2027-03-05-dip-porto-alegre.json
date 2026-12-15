@@ -1,15 +1,15 @@
 {
   "date": "2027-03-05",
   "durationDays": 0,
-  "title": "DIP · Dinâmica Interassistencial de Paracirurgia · Porto Alegre",
+  "title": "DIP · Porto Alegre",
   "status": "Em breve",
   "card": {
     "category": "dinamica",
     "location": "Porto Alegre - RS",
-    "time": "Horário a confirmar"
+    "time": "Início às 19h · Chegada entre 18h15 e 18h30"
   },
   "inscricao": {
-    "page": "/pages/dinamica.html?loc=poa",
+    "page": "/pages/dip-porto-alegre.html",
     "buttonLabel": "Ver detalhes"
   }
 }
