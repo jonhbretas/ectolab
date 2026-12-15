@@ -1,6 +1,5 @@
 ﻿/* Agenda */
 html, body { overflow-x:clip }
-body { background:#f3f7f9 }
 main [hidden] { display:none!important }
 main :is(button,input,select){ font:inherit; color:inherit }
 main :is(button,select){ cursor:pointer }
@@ -8,19 +7,36 @@ main button { border:0; padding:0; background:none }
 main button:disabled { cursor:default }
 main :focus-visible { outline:3px solid #1686a3; outline-offset:4px }
 main svg:not(.weave){ width:19px; height:19px; fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; stroke-width:1.8; flex:none }
-.schedule-hero {
-  position:relative; overflow:hidden; color:white;
-  background:linear-gradient(110deg,#062935,#0e4556 68%,#155e70)
-}
-.weave {position:absolute;height:100%;width:62%;right:0;top:0;pointer-events:none}
+.schedule-hero {position:relative;overflow:hidden}
+.weave {position:absolute;height:100%;width:55%;right:0;top:0;pointer-events:none}
 .schedule-hero .wrap {position:relative;display:flex;align-items:center;justify-content:space-between;gap:18px;padding-block:38px 46px}
-.schedule-hero nav {display:flex;gap:12px;font-size:13px;color:#c1dde4;align-items:center;margin-bottom:16px}
+.schedule-hero nav {display:flex;gap:12px;font:500 12px/1.6 var(--mono);letter-spacing:.04em;color:var(--teal);align-items:center;margin-bottom:16px}
 .schedule-hero nav > * + *:before {content:'/';margin-right:12px;opacity:.65}
-.schedule-hero nav a:hover {color:white;text-decoration:underline}
-.schedule-hero h1 {font:600 clamp(44px,5vw,74px)/1.03 var(--display);letter-spacing:-.065em;color:white;margin:0}
+.schedule-hero nav a:hover {color:var(--ink);text-decoration:underline}
+.schedule-hero h1 {font:600 clamp(38px,4.6vw,64px)/1.03 var(--display);letter-spacing:-.028em;margin:0}
+.schedule-hero h1 em {
+  position:relative;
+  font-style:normal;
+  color:var(--teal)
+}
+.schedule-hero h1 em::after {
+  content:"";
+  position:absolute;
+  inset:auto 0 .08em;
+  height:.08em;
+  background:var(--gold);
+  opacity:.55
+}
+@supports (background-clip:text) {
+  .schedule-hero h1 em {
+    background:linear-gradient(90deg,var(--teal),var(--teal-glow));
+    background-clip:text;
+    color:transparent
+  }
+}
 .schedule-hero h1 span {color:var(--orange)}
-#download {display:flex;align-items:center;gap:10px;flex:none;background:#073848db;padding:13px 21px;border:1px solid #ffffff8a;border-radius:28px;font-weight:700;font-size:14px}
-#download:hover {background:white;color:var(--teal)}
+#download {flex:none;color:var(--teal);padding:13px 21px;font-weight:600;font-size:14px}
+#download:enabled:hover {background:var(--teal);color:var(--white)}
 #download:disabled {opacity:.55}
 #exportDialog {margin:auto;max-width:calc(100vw - 36px);width:400px;border:none;padding:28px;color:var(--ink);border-radius:20px}
 #exportDialog::backdrop {background:#03212db0}
@@ -49,7 +65,7 @@ main svg:not(.weave){ width:19px; height:19px; fill:none; stroke:currentColor; s
 .search:focus-within {box-shadow:0 0 0 2px var(--teal-glow)}
 .search input:focus-visible {outline:0}
 .schedule-layout {display:grid;grid-template-columns:clamp(256px,22vw,292px) minmax(0,1fr);gap:clamp(24px,3.2vw,52px);align-items:start;padding-block:38px 50px}
-.filters,.agenda-row,.feat,.agenda-empty {background:white;border:1px solid #dce7ec;border-radius:18px;box-shadow:0 4px 14px #0d364306}
+.filters,.agenda-row,.feat,.agenda-empty {background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:0 4px 14px #0d364306}
 .filters {padding:22px;position:sticky;top:98px}
 .period,.selection,.free-only {display:flex;align-items:center;gap:8px}
 .period svg{color:var(--teal)}
@@ -139,7 +155,7 @@ button.feat:hover {border-color:var(--teal)}
   .agenda-row {grid-template-areas:'date body body' 'date meta meta' 'date price action';column-gap:16px;padding:20px}
   .agenda-row__status {text-align:left;justify-self:start;max-width:none}
   .agenda-row__status--multi {grid-column:2/-1}
-  .search {width:250px}
+  .search {width:270px}
 }
 @media(max-width:940px){
   .schedule-layout {display:block;padding-block:18px}
@@ -158,10 +174,12 @@ button.feat:hover {border-color:var(--teal)}
 }
 @media(max-width:680px){
   .schedule-hero .wrap {padding-block:24px 30px;display:block}
-  .weave {width:68%;opacity:.45;transform:scaleX(1.32);transform-origin:left}
-  .schedule-hero nav {margin-bottom:22px;font-size:12px;gap:8px}
-  .schedule-hero h1 {font-size:clamp(30px,8.6vw,48px)}
-  #download {position:absolute;right:var(--gutter);top:10px;padding:10px;border:none;min-height:44px;font-size:12px;gap:6px}
+  .schedule-hero .atmosphere {opacity:.6}
+  .weave {opacity:.24;right:-12%}
+  .schedule-hero nav {margin-bottom:22px;font-size:11px;letter-spacing:0;gap:8px}
+  .schedule-hero nav > * + *:before {margin-right:8px}
+  .schedule-hero h1 {font-size:min(8.2vw,48px)}
+  #download {position:absolute;right:var(--gutter);top:10px;padding:10px;min-height:44px;font-size:12px;gap:6px}
   #download svg {width:16px}
   .streams {display:grid;grid-template-columns:1fr 1fr;gap:6px}
   .streams button {font-size:14px;justify-content:center;gap:6px;border-radius:10px;background:#f0f5f7}
@@ -198,10 +216,9 @@ button.feat:hover {border-color:var(--teal)}
 }
 @media(max-width:380px){
   .schedule-hero nav a:first-child,.schedule-hero nav a:nth-child(2):before {display:none}
-  .schedule-hero h1 {font-size:8.2vw}
   #category {font-size:13px;padding-inline:6px}
   .streams {grid-template-columns:1.22fr 1fr}
   .streams button {font-size:13px;gap:3px}
   .agenda-row__arr {max-width:120px}
 }
-@media(prefers-reduced-motion:reduce){.agenda-row {transition:none}}
+@media(prefers-reduced-motion:reduce){.agenda-row,#download {transition:none}}
