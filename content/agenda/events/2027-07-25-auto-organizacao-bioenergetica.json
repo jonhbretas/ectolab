@@ -1,0 +1,15 @@
+{
+  "date": "2027-07-25",
+  "durationDays": 0,
+  "title": "Auto-Organização Bioenergética",
+  "status": "Em breve",
+  "card": {
+    "category": "curso-online",
+    "location": "Online",
+    "time": "Horário a confirmar"
+  },
+  "inscricao": {
+    "page": "/pages/cursos.html",
+    "buttonLabel": "Ver detalhes"
+  }
+}

@@ -1,18 +1,8 @@
+import { eventos } from './agenda-data.js';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 
-const CALENDARIO = [
-  { data: '12 de fevereiro' },
-  { data: '12 de março' },
-  { data: '09 de abril' },
-  { data: '14 de maio' },
-  { data: '11 de junho' },
-  { data: '09 de julho' },
-  { data: '13 de agosto' },
-  { data: '10 de setembro' },
-  { data: '08 de outubro' },
-  { data: '12 de novembro' },
-];
+const CALENDARIO = eventos.filter(e => e.category === 'oficina' && e.local.includes('Florianópolis'));
 
 function App() {
   return (
@@ -64,15 +54,15 @@ function App() {
                   <li>Acompanhantes também precisam se inscrever e seguir as recomendações.</li>
                 </ul>
 
-                <h3>Calendário 2026</h3>
+                <h3>Próximas oficinas</h3>
                 <p>As oficinas ocorrem mensalmente às <strong>quintas-feiras, das 19h30 às 21h30</strong>:</p>
               </div>
 
               <div className="grid g2 gap-12" style={{ marginTop: 24 }}>
                 {CALENDARIO.map((item, i) => (
                   <div key={i} className="glass" style={{ padding: '12px 20px', borderRadius: 'var(--r-md)', display: 'flex', alignItems: 'center', gap: 12 }}>
-                    <span className="specimen" style={{ color: 'var(--teal)', fontSize: 12 }}>2026</span>
-                    <span style={{ fontSize: 15, color: 'var(--ink)' }}>{item.data}</span>
+                    <span className="specimen" style={{ color: 'var(--teal)', fontSize: 12 }}>{item.ano}</span>
+                    <span style={{ fontSize: 15, color: 'var(--ink)' }}>{item.dia} de {item.mesNome.toLowerCase()}</span>
                   </div>
                 ))}
               </div>

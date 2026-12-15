@@ -1,8 +1,15 @@
+import { eventos } from './agenda-data.js';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 
 // Banco de Dados Dinâmico de todas as Cidades da DIP
 const DIP_LOCATIONS = {
+  poa: {
+    name: "Porto Alegre (RS)", title: "DIP em Porto Alegre (RS)",
+    dates: eventos.filter(e => e.category === 'dinamica' && e.local.includes('Porto Alegre'))
+      .map(e => e.date.split('-').reverse().join('/')),
+    time: "A confirmar", local: "Porto Alegre, RS"
+  },
   alemanha: {
     name: "Alemanha", title: "DIP na Alemanha", vagas: "Poucas vagas",
     dates: ["17/05/2026"], time: "12h00 – 17h00",
@@ -129,9 +136,11 @@ function App() {
                   </div>
                 )}
                 
-                <a href={data.link ? `https://${data.link}` : "https://store.conscienciologia.org.br/product-brand/ectolab/"} target="_blank" className="btn btn-gold" style={{ marginTop: 32, width: '100%', justifyContent: 'center' }}>
+                {locCode === 'poa' ? (
+                  <a href="/pages/contato.html" className="btn btn-gold" style={{ marginTop: 32 }}>Consultar inscrições →</a>
+                ) : <a href={data.link ? `https://${data.link}` : "https://store.conscienciologia.org.br/product-brand/ectolab/"} target="_blank" className="btn btn-gold" style={{ marginTop: 32, width: '100%', justifyContent: 'center' }}>
                   Quero fazer minha inscrição <span className="arrow">→</span>
-                </a>
+                </a>}
               </div>
             </div>
           </div>

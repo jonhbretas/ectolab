@@ -1,0 +1,15 @@
+{
+  "date": "2027-09-18",
+  "durationDays": 1,
+  "title": "Curso em parceria com IC Tenepes",
+  "status": "Em breve",
+  "card": {
+    "categoryCustom": "Curso em parceria",
+    "location": "Local a confirmar",
+    "time": "Horário a confirmar"
+  },
+  "inscricao": {
+    "page": "/pages/atividades.html",
+    "buttonLabel": "Ver detalhes"
+  }
+}

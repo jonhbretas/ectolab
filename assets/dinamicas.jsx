@@ -13,6 +13,7 @@ const COUNTRIES = [
       { loc: 'rj', name: 'Rio de Janeiro', tag: 'RJ', tagClass: 'tag soft', desc: 'Dinâmicas mensais em Copacabana, com poucas vagas por turma.' },
       { loc: 'curitiba', name: 'Curitiba', tag: 'PR', tagClass: 'tag soft', desc: 'Encontros mensais no Centro, com somente 40 vagas por edição.' },
       { loc: 'floripa', name: 'Florianópolis', tag: 'SC', tagClass: 'tag soft', desc: 'Dinâmicas mensais na sala da Orthocognitivus, no Centro.' },
+      { loc: 'poa', name: 'Porto Alegre', tag: 'RS', tagClass: 'tag soft', desc: 'Encontros mensais às sextas-feiras, de março a dezembro de 2027.' },
       { loc: 'brasilia', name: 'Brasília', tag: 'DF', tagClass: 'tag soft', desc: 'Edições na Asa Sul, no Embassy Tower, em datas selecionadas.' },
     ],
   },

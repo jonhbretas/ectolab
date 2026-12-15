@@ -1,0 +1,15 @@
+{
+  "date": "2027-08-13",
+  "durationDays": 2,
+  "title": "VI Encontro de Enciclopedistas da Conscienciologia",
+  "status": "Em breve",
+  "card": {
+    "category": "encontro",
+    "location": "Foz do Iguaçu - PR",
+    "time": "Horário a confirmar"
+  },
+  "inscricao": {
+    "page": "https://encyclossapiens.org/atividades/encontro-de-enciclopedistas/",
+    "buttonLabel": "Ver detalhes"
+  }
+}

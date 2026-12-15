@@ -11,704 +11,720 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/styles.css" />
   <link rel="stylesheet" href="/assets/inner.css" />
-  <style>
-    /* ============================================================
-       AGENDA — local styles
-       ============================================================ */
-
-    /* Category accent colors */
-    :root {
-      --c-palestra: var(--teal-glow);
-      --c-oficina: var(--orange);
-      --c-programa: var(--blue);
-      --c-curso-campo: var(--teal-2);
-      --c-curso-hibrido: var(--teal);
-      --c-curso-presencial: var(--ink);
-      --c-curso-online: var(--teal-glow2);
-      --c-verbete: var(--orange-2);
-      --c-artigo: var(--ink-3);
-      --c-simposio: var(--gold-2);
-      --c-forum: var(--orange-soft2);
-      --c-dinamica: var(--orange);
-      --c-encontro: var(--teal-soft2);
-    }
-
-    /* ---------- Sticky control bar ---------- */
-    .agenda-controls {
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      background: rgba(238,245,248,0.86);
-      backdrop-filter: saturate(180%) blur(14px);
-      -webkit-backdrop-filter: saturate(180%) blur(14px);
-      border-bottom: 1px solid var(--line);
-    }
-    .agenda-controls__inner {
-      padding: 16px 0 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .controls-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .controls-label {
-      font-family: var(--mono);
-      font-size: 10.5px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--ink-3);
-      width: 84px;
-      flex: none;
-    }
-
-    /* Category chips */
-    .cat-chips { display: flex; gap: 8px; flex-wrap: wrap; }
-    .cat-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 8px 14px 8px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--line-2);
-      background: var(--white);
-      color: var(--ink-2);
-      font-family: var(--sans);
-      font-size: 13.5px;
-      font-weight: 500;
-      letter-spacing: -0.005em;
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s, color 0.15s;
-    }
-    .cat-chip:hover { border-color: var(--ink); }
-    .cat-chip .dot {
-      width: 9px; height: 9px;
-      border-radius: 50%;
-      background: var(--ink-3);
-      flex: none;
-    }
-    .cat-chip[data-cat="all"] .dot { background: linear-gradient(135deg, var(--orange), var(--teal-glow)); }
-    .cat-chip[data-cat="palestra"] .dot { background: var(--c-palestra); }
-    .cat-chip[data-cat="oficina"] .dot { background: var(--c-oficina); }
-    .cat-chip[data-cat="programa"] .dot { background: var(--c-programa); }
-    .cat-chip[data-cat="curso-campo"] .dot { background: var(--c-curso-campo); }
-    .cat-chip[data-cat="curso-hibrido"] .dot { background: var(--c-curso-hibrido); }
-    .cat-chip[data-cat="curso-presencial"] .dot { background: var(--c-curso-presencial); }
-    .cat-chip[data-cat="curso-online"] .dot { background: var(--c-curso-online); }
-    .cat-chip[data-cat="verbete"] .dot { background: var(--c-verbete); }
-    .cat-chip[data-cat="artigo"] .dot { background: var(--c-artigo); }
-    .cat-chip[data-cat="simposio"] .dot { background: var(--c-simposio); }
-    .cat-chip[data-cat="forum"] .dot { background: var(--c-forum); }
-    .cat-chip[data-cat="dinamica"] .dot { background: var(--c-dinamica); }
-    .cat-chip[data-cat="encontro"] .dot { background: var(--c-encontro); }
-    .cat-chip .count {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--ink-3);
-      letter-spacing: 0.04em;
-      font-variant-numeric: tabular-nums;
-    }
-    .cat-chip.on {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: var(--white);
-    }
-    .cat-chip.on .count { color: rgba(255,255,255,0.6); }
-    .cat-chip[hidden] { display: none; }
-
-    /* Month pills */
-    .month-pills {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .month-pill {
-      position: relative;
-      display: inline-flex;
-      align-items: baseline;
-      gap: 6px;
-      padding: 7px 12px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--ink-2);
-      font-family: var(--mono);
-      font-size: 12px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background 0.15s, color 0.15s, border-color 0.15s, opacity 0.15s;
-    }
-    .month-pill:hover { background: var(--white); border-color: var(--line-2); }
-    .month-pill .mc {
-      font-size: 10px;
-      color: var(--ink-3);
-      font-variant-numeric: tabular-nums;
-    }
-    .month-pill.on {
-      background: var(--teal);
-      border-color: var(--teal);
-      color: var(--white);
-    }
-    .month-pill.on .mc { color: var(--orange-soft2); }
-    .month-pill.is-empty { opacity: 0.32; pointer-events: none; }
-    .month-pill.is-past:not(.on) { color: var(--ink-3); }
-
-    /* Summary line */
-    .agenda-summary {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ink-3);
-    }
-    .agenda-summary strong { color: var(--blue); font-weight: 600; }
-    .agenda-summary .reset {
-      margin-left: auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 12px;
-      border: 1px solid var(--line-2);
-      border-radius: 999px;
-      background: var(--white);
-      color: var(--ink-2);
-      cursor: pointer;
-      font-family: var(--mono);
-      font-size: 10.5px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      transition: border-color 0.15s, color 0.15s;
-    }
-    .agenda-summary .reset:hover { border-color: var(--ink); color: var(--ink); }
-    .agenda-summary .reset[hidden] { display: none; }
-
-    /* ---------- Download (CSV / MD / PDF) ---------- */
-    .dl-group { display: flex; gap: 8px; flex-wrap: wrap; }
-    .dl-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--line-2);
-      background: var(--white);
-      color: var(--ink-2);
-      font-family: var(--mono);
-      font-size: 10.5px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s, color 0.15s;
-    }
-    .dl-btn:hover { border-color: var(--teal); color: var(--teal); }
-    .dl-btn:active { transform: translateY(1px); }
-    .dl-hint {
-      font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: 0.08em;
-      color: var(--ink-3);
-    }
-
-    /* ---------- Month sections ---------- */
-    .agenda-body { padding: clamp(36px, 4vw, 56px) 0 0; }
-    .month-block { margin-bottom: clamp(40px, 5vw, 64px); scroll-margin-top: 220px; }
-    .month-block[hidden] { display: none; }
-
-    .month-head {
-      display: flex;
-      align-items: baseline;
-      gap: 18px;
-      padding-bottom: 18px;
-      margin-bottom: 8px;
-      border-bottom: 2px solid var(--ink);
-    }
-    .month-head h2 {
-      font-family: var(--display);
-      font-weight: 600;
-      font-size: clamp(30px, 3.4vw, 46px);
-      letter-spacing: -0.028em;
-      line-height: 1;
-      margin: 0;
-      color: var(--ink);
-    }
-    .month-head .yr {
-      font-family: var(--mono);
-      font-size: 13px;
-      letter-spacing: 0.16em;
-      color: var(--ink-3);
-    }
-    .month-head .mcount {
-      margin-left: auto;
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ink-3);
-    }
-    .month-head .mcount b { color: var(--blue); font-weight: 600; }
-    .month-block.is-past .month-head h2 { color: var(--ink-3); }
-
-    /* ---------- Agenda rows ---------- */
-    .agenda-row {
-      display: grid;
-      grid-template-columns: 86px 1fr 232px 150px 30px;
-      align-items: center;
-      gap: 28px;
-      padding: 22px 0 22px 18px;
-      border-bottom: 1px solid var(--line);
-      border-left: 3px solid var(--line-2);
-      text-decoration: none;
-      color: inherit;
-      transition: padding-left 0.18s ease, border-left-color 0.18s, background 0.18s;
-    }
-    .agenda-row:hover {
-      padding-left: 26px;
-      background: var(--white);
-      border-left-color: var(--ink);
-    }
-    .agenda-row[hidden] { display: none; }
-    .agenda-row[data-cat="palestra"] { border-left-color: var(--c-palestra); }
-    .agenda-row[data-cat="oficina"] { border-left-color: var(--c-oficina); }
-    .agenda-row[data-cat="programa"] { border-left-color: var(--c-programa); }
-    .agenda-row[data-cat="curso-campo"] { border-left-color: var(--c-curso-campo); }
-    .agenda-row[data-cat="curso-hibrido"] { border-left-color: var(--c-curso-hibrido); }
-    .agenda-row[data-cat="curso-presencial"] { border-left-color: var(--c-curso-presencial); }
-    .agenda-row[data-cat="curso-online"] { border-left-color: var(--c-curso-online); }
-    .agenda-row[data-cat="verbete"] { border-left-color: var(--c-verbete); }
-    .agenda-row[data-cat="artigo"] { border-left-color: var(--c-artigo); }
-    .agenda-row[data-cat="simposio"] { border-left-color: var(--c-simposio); }
-    .agenda-row[data-cat="forum"] { border-left-color: var(--c-forum); }
-    .agenda-row[data-cat="dinamica"] { border-left-color: var(--c-dinamica); }
-    .agenda-row[data-cat="encontro"] { border-left-color: var(--c-encontro); }
-
-    .agenda-row__date {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      line-height: 1;
-    }
-    .agenda-row__date strong {
-      font-family: var(--display);
-      font-size: 38px;
-      font-weight: 500;
-      letter-spacing: -0.03em;
-      color: var(--ink);
-    }
-    .agenda-row__date span {
-      font-family: var(--mono);
-      font-size: 10.5px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--ink-3);
-      margin-top: 6px;
-    }
-
-    .agenda-row__body { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-    .agenda-row__labels {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .agenda-tag {
-      align-self: flex-start;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid;
-      font-weight: 500;
-    }
-    .agenda-tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-    .agenda-tag { color: var(--teal); border-color: var(--teal-soft2); background: rgba(31,135,168,0.08); }
-    .agenda-tag.oficina,
-    .agenda-tag.programa,
-    .agenda-tag.dinamica,
-    .agenda-tag.verbete { color: var(--orange-2); border-color: var(--orange-soft2); background: rgba(240,160,48,0.08); }
-    .agenda-tag.curso-campo,
-    .agenda-tag.curso-hibrido,
-    .agenda-tag.curso-presencial,
-    .agenda-tag.curso-online { color: var(--white); border-color: var(--teal-2); background: var(--teal-2); }
-    .agenda-tag.simposio { color: var(--ink); border-color: var(--gold-soft2); background: var(--gold-soft); }
-    .agenda-tag.simposio::before { background: var(--c-simposio); }
-
-    .agenda-row__body h3 {
-      font-family: var(--display);
-      font-weight: 500;
-      font-size: 20px;
-      letter-spacing: -0.012em;
-      line-height: 1.18;
-      margin: 0;
-      color: var(--ink);
-      text-wrap: balance;
-    }
-    .agenda-row__body p {
-      font-size: 13.5px;
-      line-height: 1.5;
-      color: var(--ink-2);
-      margin: 0;
-      max-width: 560px;
-    }
-
-    .agenda-row__meta {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      font-family: var(--mono);
-      font-size: 11.5px;
-      letter-spacing: 0.02em;
-      color: var(--ink-2);
-    }
-    .agenda-row__meta span { display: flex; gap: 8px; align-items: baseline; }
-    .agenda-row__meta .ico { color: var(--gold); font-size: 9px; }
-
-    .agenda-row__status {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      align-items: flex-start;
-    }
-    .agenda-row__status .price {
-      font-family: var(--mono);
-      font-size: 13px;
-      letter-spacing: 0.02em;
-      color: var(--blue);
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-    }
-    .agenda-row__status .price.free { color: var(--teal); }
-    .agenda-row__labels .state,
-    .agenda-row__labels .vacancies {
-      font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ink-3);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--line-2);
-      background: rgba(255,255,255,0.68);
-    }
-    .agenda-row__labels .vacancies {
-      color: var(--teal);
-      border-color: var(--teal-soft2);
-      background: rgba(31,135,168,0.08);
-    }
-    .agenda-row__labels .state.open {
-      color: var(--orange-2);
-      border-color: rgba(89,201,138,0.35);
-      background: rgba(89,201,138,0.08);
-    }
-    .agenda-row__labels .state.open::before {
-      content: ""; width: 6px; height: 6px; border-radius: 50%;
-      background: #59c98a; box-shadow: 0 0 0 3px rgba(89,201,138,0.2);
-    }
-    .agenda-row__labels .state.closed {
-      color: var(--blue);
-      border-color: rgba(45,72,88,0.22);
-      background: rgba(45,72,88,0.06);
-    }
-    .agenda-row__labels .state.closed::before {
-      content: ""; width: 6px; height: 6px; border-radius: 50%;
-      background: var(--blue); box-shadow: 0 0 0 3px rgba(45,72,88,0.14);
-    }
-
-    .agenda-row__arr {
-      font-size: 20px;
-      color: var(--ink-3);
-      text-align: right;
-      transition: transform 0.18s, color 0.18s;
-    }
-    .agenda-row:hover .agenda-row__arr { transform: translateX(4px); color: var(--blue); }
-
-    /* ---------- Multi-modalidade (presencial + online) ---------- */
-    .agenda-row--multi { cursor: default; grid-template-columns: 86px 1fr 232px 210px; }
-    .agenda-row--multi:hover { padding-left: 18px; border-left-color: var(--line-2); background: transparent; }
-    .agenda-row__status--multi {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      align-items: stretch;
-    }
-    .agenda-modal-btn {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 14px;
-      border-radius: var(--r-sm);
-      border: 1px solid var(--line-2);
-      background: var(--white);
-      text-decoration: none;
-      transition: border-color 0.15s, background 0.15s, transform 0.15s;
-      font-family: var(--sans);
-    }
-    .agenda-modal-btn:hover {
-      border-color: var(--ink);
-      background: var(--paper);
-      transform: translateX(3px);
-    }
-    .agenda-modal-btn__label {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink);
-      flex: 1;
-      white-space: nowrap;
-    }
-    .agenda-modal-btn__price {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--blue);
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    .agenda-modal-btn__arrow {
-      font-size: 14px;
-      color: var(--ink-3);
-      transition: transform 0.18s;
-    }
-    .agenda-modal-btn:hover .agenda-modal-btn__arrow {
-      transform: translateX(3px);
-      color: var(--blue);
-    }
-    @media (max-width: 1080px) {
-      .agenda-row--multi .agenda-row__status--multi { grid-column: 2 / 4; flex-direction: row; flex-wrap: wrap; gap: 10px; }
-      .agenda-modal-btn { flex: 1; min-width: 160px; }
-    }
-    @media (max-width: 720px) {
-      .agenda-row--multi .agenda-row__status--multi { grid-column: 1 / 3; flex-direction: column; }
-    }
-
-    /* Past events */
-    .agenda-row.is-past { opacity: 0.62; }
-    .agenda-row.is-past:hover { opacity: 1; }
-    .agenda-row.is-past .agenda-row__date strong { color: var(--ink-3); }
-
-    /* Focus highlight (from ?focus=slug) */
-    .agenda-row.is-focus {
-      border-left-color: var(--orange) !important;
-      background: var(--orange-soft) !important;
-      padding-left: 26px;
-      animation: focus-pulse 2.4s ease-out 1;
-    }
-    .agenda-row.is-focus .agenda-row__arr { color: var(--orange-2); }
-    @keyframes focus-pulse {
-      0%   { box-shadow: 0 0 0 0 rgba(240,160,48,0.5); }
-      70%  { box-shadow: 0 0 0 14px rgba(240,160,48,0); }
-      100% { box-shadow: 0 0 0 0 rgba(240,160,48,0); }
-    }
-
-    /* Today marker */
-    .today-marker {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 14px 0 14px 18px;
-      margin: 4px 0;
-    }
-    .today-marker .label {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--orange-2);
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      white-space: nowrap;
-    }
-    .today-marker .label::before {
-      content: ""; width: 9px; height: 9px; border-radius: 50%;
-      background: var(--orange);
-      box-shadow: 0 0 0 4px rgba(240,160,48,0.22);
-    }
-    .today-marker .line { flex: 1; height: 1px; background: repeating-linear-gradient(to right, var(--orange-soft2) 0 8px, transparent 8px 14px); }
-
-    /* Empty state */
-    .agenda-empty {
-      display: none;
-      text-align: center;
-      padding: 80px 24px;
-      border: 1px dashed var(--line-2);
-      border-radius: var(--r-md);
-      background: var(--white);
-    }
-    .agenda-empty.show { display: block; }
-    .agenda-empty h3 {
-      font-family: var(--display);
-      font-size: 26px;
-      font-weight: 500;
-      letter-spacing: -0.015em;
-      margin: 0 0 10px;
-      color: var(--ink);
-    }
-    .agenda-empty p { color: var(--ink-2); margin: 0 0 24px; }
-
-    /* ---------- Responsive ---------- */
-    @media (max-width: 1080px) {
-      .agenda-row { grid-template-columns: 78px 1fr 150px; row-gap: 14px; }
-      .agenda-row__meta { grid-column: 2 / 4; flex-direction: row; flex-wrap: wrap; gap: 4px 18px; }
-      .agenda-row__arr { display: none; }
-    }
-    @media (max-width: 720px) {
-      .controls-label { width: 100%; }
-      .agenda-row { grid-template-columns: 64px 1fr; }
-      .agenda-row__date strong { font-size: 30px; }
-      .agenda-row__status { grid-column: 2 / 3; flex-direction: row; gap: 14px; align-items: center; }
-      .agenda-row__meta { grid-column: 1 / 3; }
-      .month-head .mcount { display: none; }
-    }
-
-    /* ---------- Year tabs ---------- */
-    .year-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-    .year-tab {
-      display: inline-flex; align-items: baseline; gap: 7px;
-      padding: 8px 16px; border-radius: 999px;
-      border: 1px solid var(--line-2); background: var(--white);
-      font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.1em;
-      color: var(--ink-2); cursor: pointer;
-      transition: background 0.15s, border-color 0.15s, color 0.15s;
-    }
-    .year-tab:hover { border-color: var(--ink); }
-    .year-tab.on { background: var(--teal-3); border-color: var(--teal-3); color: var(--white); }
-    .year-tab .yc { font-size: 10px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-    .year-tab.on .yc { color: var(--orange-soft2); }
-    .year-tab .soon {
-      font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--orange-2); border: 1px solid var(--orange-soft2);
-      border-radius: 999px; padding: 2px 7px; margin-left: 2px;
-    }
-    .year-tab.on .soon { color: var(--orange); border-color: var(--orange-soft2); }
-
-    /* ---------- Destaques (featured) ---------- */
-    .destaques { padding: clamp(40px,5vw,64px) 0 0; }
-    .destaques__head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 24px; }
-    .destaques__head h2 { font-family: var(--display); font-weight: 600; font-size: clamp(24px,2.4vw,32px); letter-spacing: -0.02em; margin: 8px 0 0; }
-    .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .feat {
-      text-align: left; cursor: pointer; color: inherit;
-      border: 1px solid var(--line); border-radius: var(--r-md);
-      background: var(--white); padding: 26px 26px 22px;
-      display: flex; flex-direction: column; gap: 14px; min-height: 232px;
-      position: relative; overflow: hidden; font-family: var(--sans);
-      transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
-    }
-    .feat:hover { transform: translateY(-3px); border-color: var(--ink); box-shadow: 0 18px 36px -18px rgba(8,34,43,0.25); }
-    .feat__tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-    .feat__cat { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; line-height: 1.4; color: var(--teal); background: var(--teal-soft); border: 1px solid var(--teal-soft2); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
-    .feat__free { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; line-height: 1.4; color: var(--orange-2); background: var(--orange-soft); border: 1px solid var(--orange-soft2); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
-    .feat h3 { font-family: var(--display); font-weight: 600; font-size: 23px; line-height: 1.1; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
-    .feat p { font-size: 13.5px; line-height: 1.5; color: var(--ink-2); margin: 0; }
-    .feat__foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 1px dashed var(--line); }
-    .feat__date { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
-    .feat__date::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--orange); flex: none; }
-    .feat__go { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; }
-    .feat:hover .feat__go { color: var(--orange-2); }
-    .feat.dark { background: linear-gradient(160deg, var(--teal-2), var(--teal-3)); border-color: var(--teal-3); color: var(--paper); }
-    .feat.dark h3 { color: var(--white); }
-    .feat.dark p { color: rgba(255,255,255,0.78); }
-    .feat.dark .feat__cat { color: var(--white); background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.25); }
-    .feat.dark .feat__foot { border-top-color: rgba(255,255,255,0.2); }
-    .feat.dark .feat__date { color: var(--white); }
-    .feat.dark .feat__go { color: rgba(255,255,255,0.6); }
-    .feat.dark:hover .feat__go { color: var(--orange); }
-    .feat.dark::before { content:""; position:absolute; top:-120px; right:-120px; width:300px; height:300px; background: radial-gradient(circle, var(--orange) 0%, transparent 60%); opacity:0.16; pointer-events:none; }
-    .feat.gold { background: linear-gradient(160deg, #fbf2dd, #f3e3bf); border-color: var(--gold-soft2); }
-
-    /* ---------- Destaque HIGHLIGHT (chamativo, animado) ---------- */
-    .feat.highlight {
-      border: none;
-      background: var(--white);
-      animation: featPulse 2.6s ease-in-out infinite;
-    }
-    .feat.highlight > * { position: relative; z-index: 1; }
-    /* fundo em movimento (wash de cor suave) */
-    .feat.highlight::before {
-      content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-      background: linear-gradient(120deg, rgba(240,160,48,0.14), rgba(31,135,168,0.12), rgba(240,160,48,0.14));
-      background-size: 220% 220%;
-      animation: featWash 5.5s ease infinite;
-    }
-    /* borda em degradê que muda de cor girando ao redor do card */
-    .feat.highlight::after {
-      content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
-      border-radius: inherit; padding: 2px;
-      background: linear-gradient(120deg, var(--orange), var(--teal-glow), var(--orange-2), var(--teal-glow2), var(--orange));
-      background-size: 300% 300%;
-      animation: featBorder 4s linear infinite;
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      mask-composite: exclude;
-    }
-    .feat.highlight:hover { transform: translateY(-3px); box-shadow: 0 22px 48px -16px rgba(240,160,48,0.55); }
-    @keyframes featBorder { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
-    @keyframes featWash { 0% { background-position: 0% 0%; } 50% { background-position: 100% 100%; } 100% { background-position: 0% 0%; } }
-    @keyframes featPulse {
-      0%, 100% { box-shadow: 0 10px 30px -18px rgba(240,160,48,0.55); }
-      50% { box-shadow: 0 16px 46px -14px rgba(240,160,48,0.9); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .feat.highlight, .feat.highlight::before, .feat.highlight::after { animation: none; }
-      .feat.highlight::after { background: var(--orange); }
-    }
-    @media (max-width: 960px) { .feat-grid { grid-template-columns: 1fr; } }
-  </style>
+  <link rel="stylesheet" href="/assets/agenda.css">
 </head>
 <body data-active="agenda">
   <div id="__header"></div>
-
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1116 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h1m3 0h1m3 0h1m-9 3h1m3 0h1"/></symbol>
+  </svg>
   <main>
-    <!-- ============================================================
-         HERO
-         ============================================================ -->
-    <section class="page-hero">
+    <header class="schedule-hero">
+      <svg class="weave" viewBox="0 0 880 240" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="thread"><stop stop-color="#41c6d9" stop-opacity="0"/><stop offset=".48" stop-color="#66dceb"/><stop offset="1" stop-color="#39aabe" stop-opacity=".35"/></linearGradient>
+        </defs>
+        <g id="threads" fill="none" stroke="url(#thread)" stroke-width=".85"></g>
+        <path d="M0 233 C320 245 380 -135 880 124" stroke="url(#thread)" fill="none"/>
+        <g fill="#ffc055"><circle cx="337" cy="99" r="4"/><circle cx="741" cy="65" r="3"/></g>
+      </svg>
       <div class="wrap">
-        <div class="breadcrumb">
-          <a href="/index.html">Ectolab</a><span class="sep">◆</span><a href="/pages/atividades.html">Atividades</a><span class="sep">◆</span><span>Agenda</span>
+        <div>
+          <nav aria-label="Caminho da página"><a href="/index.html">Ectolab</a><a href="/pages/atividades.html">Atividades</a><span>Agenda</span></nav>
+          <h1>Agenda de atividades<span>.</span></h1>
         </div>
-        <div class="page-hero__inner">
-          <div>
-            <h1 class="h-display" style="margin-top:24px">
-              O ano <strong style="color:var(--blue);font-weight:700">inteiro</strong><br />
-              da Ectolab, num<br />
-              só <em style="font-style:italic;color:var(--orange-2);font-weight:500">lugar.</em>
-            </h1>
-            <p class="lede" style="margin-top:24px;max-width:600px">
-              Todos os nossos Cursos e Atividades —
-              organizados mês a mês. Use os filtros para encontrar o que procura por
-              <strong>categoria</strong> e por <strong>período</strong>.
-            </p>
+        <button id="download" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4"/></svg>
+          Baixar agenda
+        </button>
+      </div>
+    </header>
+    <dialog id="exportDialog" aria-labelledby="exportTitle">
+      <form method="dialog"><button aria-label="Fechar">×</button></form>
+      <h2 id="exportTitle">Baixar agenda</h2>
+      <p id="exportSelection"></p>
+      <button id="dlPdf">Documento <b>PDF</b></button>
+      <button id="dlCsv">Planilha <b>CSV</b></button>
+      <button id="dlMd">Markdown <b>MD</b></button>
+      <p id="dlHint" role="status">O arquivo inclui apenas as atividades da seleção atual.</p>
+    </dialog>
+    <div class="toolbar" id="controls">
+      <div class="wrap">
+        <div class="streams" role="group" aria-label="Programação">
+          <button data-stream="cursos">Cursos e eventos <span></span></button>
+          <button data-stream="oficina">Oficinas <span></span></button>
+          <button data-stream="dinamica">Dinâmicas <span></span></button>
+          <button data-stream="tudo">Tudo <span></span></button>
+        </div>
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" id="search" placeholder="Buscar atividade ou cidade" aria-label="Buscar atividade ou cidade">
+        </label>
+      </div>
+    </div>
+    <div class="wrap schedule-layout">
+      <aside class="filters" aria-label="Filtros">
+        <div class="period">
+          <svg aria-hidden="true"><use href="#calendar"/></svg>
+          <strong>Período</strong>
+          <select id="year" aria-label="Ano"></select>
+          <select id="periodMonth" aria-label="Mês"><option value="all">Ano todo</option></select>
+        </div>
+        <div id="months" role="group" aria-label="Mês"></div>
+        <div class="refine">
+          <label id="categoryRow">Categoria
+            <select id="category" aria-label="Categoria">
+              <!-- CMS AGENDA CATEGORIES START -->
+              <option value="all">Todas as categorias</option>
+              <option value="oficina">Oficinas</option>
+              <option value="programa">Programas</option>
+              <option value="curso-campo">Cursos de Campo</option>
+              <option value="curso-hibrido">Cursos Híbridos</option>
+              <option value="curso-online">Cursos Online</option>
+              <option value="artigo">Artigos</option>
+              <option value="forum">Fóruns</option>
+              <option value="dinamica">Dinâmicas</option>
+              <option value="encontro">Encontros</option>
+              <option value="curso-em-parceria">Curso em parceria</option>
+              <!-- CMS AGENDA CATEGORIES END -->
+            </select>
+          </label>
+          <label class="free-only"><input id="freeOnly" type="checkbox"> Só gratuitas</label>
+        </div>
+        <div class="selection">
+          <span id="visCount" role="status"></span>
+          <button id="resetBtn" hidden>Limpar filtros</button>
+        </div>
+      </aside>
+      <a id="backFilters" href="#controls" hidden>↑ Filtros</a>
+      <div id="agenda">
+        <p id="dipNote" hidden>Em Foz do Iguaçu, a DIP acontece às sextas-feiras. <a href="/pages/dinamicas.html" class="link-arrow">Ver todas as localidades →</a></p>
+
+        <!-- CMS AGENDA EVENTS START -->
+        <!-- ============ FEVEREIRO 2027 ============ -->
+        <div class="month-block" data-year="2027" data-month="fev" id="m27-fev">
+          <div class="month-head">
+            <h2>Fevereiro</h2><span class="yr">2027</span>
+            <span class="mcount"><b>0</b> atividades</span>
           </div>
-          <dl class="meta-grid">
-            <div><dt>Atividades no período</dt><dd id="hero-total">—</dd></div>
-            <div><dt>Dinâmicas Parapsíquicas</dt><dd>Semanais</dd></div>
-            <div><dt>Atividades Gratuitas</dt><dd id="hero-free">—</dd></div>
-            <div><dt>Sede da Ectolab </dt><dd>Foz do Iguaçu</dd></div>
-          </dl>
+          <a class="agenda-row" data-cat="programa" data-month="fev" data-slug="2027-02-12-programa-de-estimulacao-parapsiquica-ectoplasmica" href="/pages/curso-proep.html">
+            <div class="agenda-row__date"><b>fev</b><strong>12–14</strong><span>SEX–DOM</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag programa">Programa · PROEP</span><span class="state open">Inscrições Abertas</span><span class="vacancies">4 vagas por turma</span></div>
+              <h3>PROEP - Programa de Estimulação Parapsíquica Ectoplásmica</h3>
+              <p>Atividade conscienciológica teática e aprofundada, com foco na estimulação lúcida do parapsiquismo ectoplásmico.</p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR · CEAEC</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Sexta, sábado e domingo</span>
+            </div>
+            <div class="agenda-row__status"><span class="price">R$ 1.000</span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+        </div>
+
+        <!-- ============ MARÇO 2027 ============ -->
+        <div class="month-block" data-year="2027" data-month="mar" id="m27-mar">
+          <div class="month-head">
+            <h2>Março</h2><span class="yr">2027</span>
+            <span class="mcount"><b>0</b> atividades</span>
+          </div>
+          <a class="agenda-row" data-cat="oficina" data-month="mar" data-slug="2027-03-04-oficina-de-ectoplasmologia" href="/pages/oficina-ectoplasmologia.html">
+            <div class="agenda-row__date"><b>mar</b><strong>04</strong><span>QUI</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag oficina">Oficina</span><span class="state">Em breve</span></div>
+              <h3>Oficina de Ectoplasmologia</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Florianópolis - SC</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> 19h30 às 21h30</span>
+            </div>
+            <div class="agenda-row__status"><span class="price free">Gratuito</span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="mar" data-slug="2027-03-05-dip-dinamica-interassistencial-de-paracirurgia" href="/pages/dinamica.html?loc=poa">
+            <div class="agenda-row__date"><b>mar</b><strong>05</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Porto Alegre - RS</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="curso-hibrido" data-month="mar" data-slug="2027-03-19-parambulatorial" href="/pages/curso-imersao.html">
+            <div class="agenda-row__date"><b>mar</b><strong>19–21</strong><span>SEX–DOM</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag curso-hibrido">Imersão · Parambulatorial</span><span class="state open">Inscrições Abertas</span><span class="vacancies">Até 50 Alunos</span></div>
+              <h3>IECTO - Imersão em Ectoplasmia · Parambulatorial</h3>
+              <p>Imersão em Ectoplasmia Parambulatorial</p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Discernimentum - Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Sexta, sábado e domingo</span>
+            </div>
+            <div class="agenda-row__status"><span class="price">Presencial: R$1500 · Online: R$800</span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+        </div>
+
+        <!-- ============ ABRIL 2027 ============ -->
+        <div class="month-block" data-year="2027" data-month="abr" id="m27-abr">
+          <div class="month-head">
+            <h2>Abril</h2><span class="yr">2027</span>
+            <span class="mcount"><b>0</b> atividades</span>
+          </div>
+          <a class="agenda-row" data-cat="oficina" data-month="abr" data-slug="2027-04-01-oficina-de-ectoplasmologia" href="/pages/oficina-ectoplasmologia.html">
+            <div class="agenda-row__date"><b>abr</b><strong>01</strong><span>QUI</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag oficina">Oficina</span><span class="state">Em breve</span></div>
+              <h3>Oficina de Ectoplasmologia</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Florianópolis - SC</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> 19h30 às 21h30</span>
+            </div>
+            <div class="agenda-row__status"><span class="price free">Gratuito</span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="abr" data-slug="2027-04-16-dip-dinamica-interassistencial-de-paracirurgia" href="/pages/dinamica.html?loc=poa">
+            <div class="agenda-row__date"><b>abr</b><strong>16</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Porto Alegre - RS</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="programa" data-month="abr" data-slug="2027-04-16-programa-de-estimulacao-parapsiquica-ectoplasmica" href="/pages/curso-proep.html">
+            <div class="agenda-row__date"><b>abr</b><strong>16–18</strong><span>SEX–DOM</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag programa">Programa · PROEP</span><span class="state open">Inscrições Abertas</span><span class="vacancies">4 vagas por turma</span></div>
+              <h3>PROEP - Programa de Estimulação Parapsíquica Ectoplásmica</h3>
+              <p>Atividade conscienciológica teática e aprofundada, com foco na estimulação lúcida do parapsiquismo ectoplásmico.</p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR · CEAEC</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Sexta, sábado e domingo</span>
+            </div>
+            <div class="agenda-row__status"><span class="price">R$ 1.000</span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="curso-online" data-month="abr" data-slug="2027-04-17-auto-organizacao-bioenergetica" href="/pages/cursos.html">
+            <div class="agenda-row__date"><b>abr</b><strong>17</strong><span>SÁB</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag curso-online">Curso Online</span><span class="state">Em breve</span></div>
+              <h3>Auto-Organização Bioenergética</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Online</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver cursos <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+        </div>
+
+        <!-- ============ MAIO 2027 ============ -->
+        <div class="month-block" data-year="2027" data-month="mai" id="m27-mai">
+          <div class="month-head">
+            <h2>Maio</h2><span class="yr">2027</span>
+            <span class="mcount"><b>0</b> atividades</span>
+          </div>
+          <a class="agenda-row" data-cat="oficina" data-month="mai" data-slug="2027-05-06-oficina-de-ectoplasmologia" href="/pages/oficina-ectoplasmologia.html">
+            <div class="agenda-row__date"><b>mai</b><strong>06</strong><span>QUI</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag oficina">Oficina</span><span class="state">Em breve</span></div>
+              <h3>Oficina de Ectoplasmologia</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Florianópolis - SC</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> 19h30 às 21h30</span>
+            </div>
+            <div class="agenda-row__status"><span class="price free">Gratuito</span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="mai" data-slug="2027-05-14-dip-dinamica-interassistencial-de-paracirurgia" href="/pages/dinamica.html?loc=poa">
+            <div class="agenda-row__date"><b>mai</b><strong>14</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Porto Alegre - RS</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="programa" data-month="mai" data-slug="2027-05-14-programa-de-estimulacao-parapsiquica-ectoplasmica" href="/pages/curso-proep.html">
+            <div class="agenda-row__date"><b>mai</b><strong>14–16</strong><span>SEX–DOM</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag programa">Programa · PROEP</span><span class="state open">Inscrições Abertas</span><span class="vacancies">4 vagas por turma</span></div>
+              <h3>PROEP - Programa de Estimulação Parapsíquica Ectoplásmica</h3>
+              <p>Atividade conscienciológica teática e aprofundada, com foco na estimulação lúcida do parapsiquismo ectoplásmico.</p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR · CEAEC</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Sexta, sábado e domingo</span>
+            </div>
+            <div class="agenda-row__status"><span class="price">R$ 1.000</span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+        </div>
+
+        <!-- ============ JUNHO 2027 ============ -->
+        <div class="month-block" data-year="2027" data-month="jun" id="m27-jun">
+          <div class="month-head">
+            <h2>Junho</h2><span class="yr">2027</span>
+            <span class="mcount"><b>0</b> atividades</span>
+          </div>
+          <a class="agenda-row" data-cat="oficina" data-month="jun" data-slug="2027-06-03-oficina-de-ectoplasmologia" href="/pages/oficina-ectoplasmologia.html">
+            <div class="agenda-row__date"><b>jun</b><strong>03</strong><span>QUI</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag oficina">Oficina</span><span class="state">Em breve</span></div>
+              <h3>Oficina de Ectoplasmologia</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Florianópolis - SC</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> 19h30 às 21h30</span>
+            </div>
+            <div class="agenda-row__status"><span class="price free">Gratuito</span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="programa" data-month="jun" data-slug="2027-06-11-programa-de-estimulacao-parapsiquica-ectoplasmica" href="/pages/curso-proep.html">
+            <div class="agenda-row__date"><b>jun</b><strong>11–13</strong><span>SEX–DOM</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag programa">Programa · PROEP</span><span class="state open">Inscrições Abertas</span><span class="vacancies">4 vagas por turma</span></div>
+              <h3>PROEP - Programa de Estimulação Parapsíquica Ectoplásmica</h3>
+              <p>Atividade conscienciológica teática e aprofundada, com foco na estimulação lúcida do parapsiquismo ectoplásmico.</p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR · CEAEC</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Sexta, sábado e domingo</span>
+            </div>
+            <div class="agenda-row__status"><span class="price">R$ 1.000</span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="jun" data-slug="2027-06-18-dip-dinamica-interassistencial-de-paracirurgia" href="/pages/dinamica.html?loc=poa">
+            <div class="agenda-row__date"><b>jun</b><strong>18</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Porto Alegre - RS</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+        </div>
+
+        <!-- ============ JULHO 2027 ============ -->
+        <div class="month-block" data-year="2027" data-month="jul" id="m27-jul">
+          <div class="month-head">
+            <h2>Julho</h2><span class="yr">2027</span>
+            <span class="mcount"><b>0</b> atividades</span>
+          </div>
+          <a class="agenda-row" data-cat="oficina" data-month="jul" data-slug="2027-07-01-oficina-de-ectoplasmologia" href="/pages/oficina-ectoplasmologia.html">
+            <div class="agenda-row__date"><b>jul</b><strong>01</strong><span>QUI</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag oficina">Oficina</span><span class="state">Em breve</span></div>
+              <h3>Oficina de Ectoplasmologia</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Florianópolis - SC</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> 19h30 às 21h30</span>
+            </div>
+            <div class="agenda-row__status"><span class="price free">Gratuito</span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="programa" data-month="jul" data-slug="2027-07-09-programa-de-estimulacao-parapsiquica-ectoplasmica" href="/pages/curso-proep.html">
+            <div class="agenda-row__date"><b>jul</b><strong>09–11</strong><span>SEX–DOM</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag programa">Programa · PROEP</span><span class="state open">Inscrições Abertas</span><span class="vacancies">4 vagas por turma</span></div>
+              <h3>PROEP - Programa de Estimulação Parapsíquica Ectoplásmica</h3>
+              <p>Atividade conscienciológica teática e aprofundada, com foco na estimulação lúcida do parapsiquismo ectoplásmico.</p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR · CEAEC</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Sexta, sábado e domingo</span>
+            </div>
+            <div class="agenda-row__status"><span class="price">R$ 1.000</span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="jul" data-slug="2027-07-16-dip-dinamica-interassistencial-de-paracirurgia" href="/pages/dinamica.html?loc=poa">
+            <div class="agenda-row__date"><b>jul</b><strong>16</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Porto Alegre - RS</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="encontro" data-month="jul" data-slug="2027-07-20-vii-semana-da-ectoplasmologia" href="/pages/atividades.html">
+            <div class="agenda-row__date"><b>jul</b><strong>20–24</strong><span>TER–SÁB</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag encontro">Encontro</span><span class="state">Em breve</span></div>
+              <h3>VII Semana da Ectoplasmologia</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Local a confirmar</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver atividades <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="curso-online" data-month="jul" data-slug="2027-07-25-auto-organizacao-bioenergetica" href="/pages/cursos.html">
+            <div class="agenda-row__date"><b>jul</b><strong>25</strong><span>DOM</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag curso-online">Curso Online</span><span class="state">Em breve</span></div>
+              <h3>Auto-Organização Bioenergética</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Online</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver cursos <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+        </div>
+
+        <!-- ============ AGOSTO 2027 ============ -->
+        <div class="month-block" data-year="2027" data-month="ago" id="m27-ago">
+          <div class="month-head">
+            <h2>Agosto</h2><span class="yr">2027</span>
+            <span class="mcount"><b>0</b> atividades</span>
+          </div>
+          <a class="agenda-row" data-cat="oficina" data-month="ago" data-slug="2027-08-05-oficina-de-ectoplasmologia" href="/pages/oficina-ectoplasmologia.html">
+            <div class="agenda-row__date"><b>ago</b><strong>05</strong><span>QUI</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag oficina">Oficina</span><span class="state">Em breve</span></div>
+              <h3>Oficina de Ectoplasmologia</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Florianópolis - SC</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> 19h30 às 21h30</span>
+            </div>
+            <div class="agenda-row__status"><span class="price free">Gratuito</span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="artigo" data-month="ago" data-slug="2027-08-13-chamada-de-trabalhos-vi-encontro-de-enciclopedistas-da-conscienciologia" href="https://encyclossapiens.org/atividades/encontro-de-enciclopedistas/">
+            <div class="agenda-row__date"><b>ago</b><strong>13–15</strong><span>SEX–DOM</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag artigo">Chamada de Trabalhos</span><span class="state open">Inscrições Abertas</span></div>
+              <h3>Chamada de Trabalhos · VI Encontro de Enciclopedistas da Conscienciologia</h3>
+              <p>Valor Evolutivo da Enciclopédia da Conscienciologia — Integrando Agendas, Fortalecendo Vínculos. ENCYCLOSSAPIENS e ECTOLAB convidam pesquisadores a submeterem artigos (até 4.500 palavras) até 31/01/2027 para neologus@encyclossapiens.org. Resultado até 07/02/2027; trabalhos selecionados serão publicados na revista Neologus.</p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> ENCYCLOSSAPIENS · Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Submissão até 31/01/2027</span>
+            </div>
+            <div class="agenda-row__status"><span class="price free">Gratuito</span></div>
+            <span class="agenda-row__arr">Ver template e submeter <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="encontro" data-month="ago" data-slug="2027-08-13-vi-encontro-de-enciclopedistas-da-conscienciologia" href="https://encyclossapiens.org/atividades/encontro-de-enciclopedistas/">
+            <div class="agenda-row__date"><b>ago</b><strong>13–15</strong><span>SEX–DOM</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag encontro">Encontro</span><span class="state">Em breve</span></div>
+              <h3>VI Encontro de Enciclopedistas da Conscienciologia</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="ago" data-slug="2027-08-20-dip-dinamica-interassistencial-de-paracirurgia" href="/pages/dinamica.html?loc=poa">
+            <div class="agenda-row__date"><b>ago</b><strong>20</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Porto Alegre - RS</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+        </div>
+
+        <!-- ============ SETEMBRO 2027 ============ -->
+        <div class="month-block" data-year="2027" data-month="set" id="m27-set">
+          <div class="month-head">
+            <h2>Setembro</h2><span class="yr">2027</span>
+            <span class="mcount"><b>0</b> atividades</span>
+          </div>
+          <a class="agenda-row" data-cat="oficina" data-month="set" data-slug="2027-09-02-oficina-de-ectoplasmologia" href="/pages/oficina-ectoplasmologia.html">
+            <div class="agenda-row__date"><b>set</b><strong>02</strong><span>QUI</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag oficina">Oficina</span><span class="state">Em breve</span></div>
+              <h3>Oficina de Ectoplasmologia</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Florianópolis - SC</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> 19h30 às 21h30</span>
+            </div>
+            <div class="agenda-row__status"><span class="price free">Gratuito</span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="set" data-slug="2027-09-17-dip-dinamica-interassistencial-de-paracirurgia" href="/pages/dinamica.html?loc=poa">
+            <div class="agenda-row__date"><b>set</b><strong>17</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Porto Alegre - RS</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="curso-em-parceria" data-month="set" data-slug="2027-09-18-curso-em-parceria-com-ic-tenepes" href="/pages/atividades.html">
+            <div class="agenda-row__date"><b>set</b><strong>18–19</strong><span>SÁB–DOM</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag curso-em-parceria">Curso em parceria</span><span class="state">Em breve</span></div>
+              <h3>Curso em parceria com IC Tenepes</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Local a confirmar</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver atividades <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="programa" data-month="set" data-slug="2027-09-24-programa-de-estimulacao-parapsiquica-ectoplasmica" href="/pages/curso-proep.html">
+            <div class="agenda-row__date"><b>set</b><strong>24–26</strong><span>SEX–DOM</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag programa">Programa · PROEP</span><span class="state open">Inscrições Abertas</span><span class="vacancies">4 vagas por turma</span></div>
+              <h3>PROEP - Programa de Estimulação Parapsíquica Ectoplásmica</h3>
+              <p>Atividade conscienciológica teática e aprofundada, com foco na estimulação lúcida do parapsiquismo ectoplásmico.</p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR · CEAEC</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Sexta, sábado e domingo</span>
+            </div>
+            <div class="agenda-row__status"><span class="price">R$ 1.000</span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+        </div>
+
+        <!-- ============ OUTUBRO 2027 ============ -->
+        <div class="month-block" data-year="2027" data-month="out" id="m27-out">
+          <div class="month-head">
+            <h2>Outubro</h2><span class="yr">2027</span>
+            <span class="mcount"><b>0</b> atividades</span>
+          </div>
+          <a class="agenda-row" data-cat="oficina" data-month="out" data-slug="2027-10-07-oficina-de-ectoplasmologia" href="/pages/oficina-ectoplasmologia.html">
+            <div class="agenda-row__date"><b>out</b><strong>07</strong><span>QUI</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag oficina">Oficina</span><span class="state">Em breve</span></div>
+              <h3>Oficina de Ectoplasmologia</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Florianópolis - SC</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> 19h30 às 21h30</span>
+            </div>
+            <div class="agenda-row__status"><span class="price free">Gratuito</span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="programa" data-month="out" data-slug="2027-10-15-programa-de-estimulacao-parapsiquica-ectoplasmica" href="/pages/curso-proep.html">
+            <div class="agenda-row__date"><b>out</b><strong>15–17</strong><span>SEX–DOM</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag programa">Programa · PROEP</span><span class="state open">Inscrições Abertas</span><span class="vacancies">4 vagas por turma</span></div>
+              <h3>PROEP - Programa de Estimulação Parapsíquica Ectoplásmica</h3>
+              <p>Atividade conscienciológica teática e aprofundada, com foco na estimulação lúcida do parapsiquismo ectoplásmico.</p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR · CEAEC</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Sexta, sábado e domingo</span>
+            </div>
+            <div class="agenda-row__status"><span class="price">R$ 1.000</span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="out" data-slug="2027-10-29-dip-dinamica-interassistencial-de-paracirurgia" href="/pages/dinamica.html?loc=poa">
+            <div class="agenda-row__date"><b>out</b><strong>29</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Porto Alegre - RS</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+        </div>
+
+        <!-- ============ NOVEMBRO 2027 ============ -->
+        <div class="month-block" data-year="2027" data-month="nov" id="m27-nov">
+          <div class="month-head">
+            <h2>Novembro</h2><span class="yr">2027</span>
+            <span class="mcount"><b>0</b> atividades</span>
+          </div>
+          <a class="agenda-row" data-cat="oficina" data-month="nov" data-slug="2027-11-04-oficina-de-ectoplasmologia" href="/pages/oficina-ectoplasmologia.html">
+            <div class="agenda-row__date"><b>nov</b><strong>04</strong><span>QUI</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag oficina">Oficina</span><span class="state">Em breve</span></div>
+              <h3>Oficina de Ectoplasmologia</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Florianópolis - SC</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> 19h30 às 21h30</span>
+            </div>
+            <div class="agenda-row__status"><span class="price free">Gratuito</span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="curso-campo" data-month="nov" data-slug="2027-11-06-curso-de-campo-em-parceria-com-iipc" href="/pages/atividades.html">
+            <div class="agenda-row__date"><b>nov</b><strong>06–07</strong><span>SÁB–DOM</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag curso-campo">Curso de Campo</span><span class="state">Em breve</span></div>
+              <h3>Curso de campo em parceria com IIPC</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Local a confirmar</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver atividades <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="programa" data-month="nov" data-slug="2027-11-12-programa-de-estimulacao-parapsiquica-ectoplasmica" href="/pages/curso-proep.html">
+            <div class="agenda-row__date"><b>nov</b><strong>12–14</strong><span>SEX–DOM</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag programa">Programa · PROEP</span><span class="state open">Inscrições Abertas</span><span class="vacancies">4 vagas por turma</span></div>
+              <h3>PROEP - Programa de Estimulação Parapsíquica Ectoplásmica</h3>
+              <p>Atividade conscienciológica teática e aprofundada, com foco na estimulação lúcida do parapsiquismo ectoplásmico.</p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR · CEAEC</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Sexta, sábado e domingo</span>
+            </div>
+            <div class="agenda-row__status"><span class="price">R$ 1.000</span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="nov" data-slug="2027-11-19-dip-dinamica-interassistencial-de-paracirurgia" href="/pages/dinamica.html?loc=poa">
+            <div class="agenda-row__date"><b>nov</b><strong>19</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Porto Alegre - RS</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+        </div>
+
+        <!-- ============ DEZEMBRO 2027 ============ -->
+        <div class="month-block" data-year="2027" data-month="dez" id="m27-dez">
+          <div class="month-head">
+            <h2>Dezembro</h2><span class="yr">2027</span>
+            <span class="mcount"><b>0</b> atividades</span>
+          </div>
+          <a class="agenda-row" data-cat="oficina" data-month="dez" data-slug="2027-12-02-oficina-de-ectoplasmologia" href="/pages/oficina-ectoplasmologia.html">
+            <div class="agenda-row__date"><b>dez</b><strong>02</strong><span>QUI</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag oficina">Oficina</span><span class="state">Em breve</span></div>
+              <h3>Oficina de Ectoplasmologia</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Florianópolis - SC</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> 19h30 às 21h30</span>
+            </div>
+            <div class="agenda-row__status"><span class="price free">Gratuito</span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="dez" data-slug="2027-12-10-dip-dinamica-interassistencial-de-paracirurgia" href="/pages/dinamica.html?loc=poa">
+            <div class="agenda-row__date"><b>dez</b><strong>10</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Porto Alegre - RS</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+        </div>
+
+        <!-- ============ JULHO 2028 ============ -->
+        <div class="month-block" data-year="2028" data-month="jul" id="m28-jul">
+          <div class="month-head">
+            <h2>Julho</h2><span class="yr">2028</span>
+            <span class="mcount"><b>0</b> atividades</span>
+          </div>
+          <a class="agenda-row" data-cat="forum" data-month="jul" data-slug="2028-07-14-forum-internacional-de-ectoplasmologia-e-paracirurgia" href="/pages/atividades.html">
+            <div class="agenda-row__date"><b>jul</b><strong>14–16</strong><span>SEX–DOM</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag forum">Fórum</span><span class="state">Em breve</span></div>
+              <h3>Fórum Internacional de Ectoplasmologia e Paracirurgia</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Local a confirmar</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver atividades <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+        </div>
+<!-- CMS AGENDA EVENTS END -->
+        <div class="agenda-empty" id="emptyState" hidden>
+          <h3>Nenhuma atividade encontrada.</h3>
+          <p id="emptyHint">Experimente outro mês ou busque em todas as atividades.</p>
+          <button class="btn btn-primary" id="emptyReset">Ver todas as atividades</button>
         </div>
       </div>
-    </section>
-
-    <!-- ============================================================
-         DESTAQUES
-         ============================================================ -->
+    </div>
     <section class="destaques">
       <div class="wrap">
         <div class="destaques__head">
@@ -720,13 +736,13 @@
         </div>
         <div class="feat-grid">
           <!-- CMS AGENDA FEATURED START -->
-          <button type="button" class="feat" data-year="2027" data-month="mar" data-enddate="2027-03-21">
+          <button type="button" class="feat" data-year="2027" data-month="mar" data-slug="2027-03-19-parambulatorial" data-enddate="2027-03-21">
             <div class="feat__tags"><span class="feat__cat">Imersão · Parambulatorial</span></div>
             <h3>IECTO - Imersão em Ectoplasmia · Parambulatorial</h3>
             <p>Imersão em Ectoplasmia Parambulatorial</p>
             <div class="feat__foot"><span class="feat__date">19–21 MAR 2027</span><span class="feat__go">Ver na agenda →</span></div>
           </button>
-          <button type="button" class="feat highlight" data-year="2027" data-month="ago" data-enddate="2027-08-15">
+          <button type="button" class="feat highlight" data-year="2027" data-month="ago" data-slug="2027-08-13-chamada-de-trabalhos-vi-encontro-de-enciclopedistas-da-conscienciologia" data-enddate="2027-08-15">
             <div class="feat__tags"><span class="feat__cat">Chamada de Trabalhos</span><span class="feat__free">Gratuito</span></div>
             <h3>Chamada de Trabalhos · VI Encontro de Enciclopedistas da Conscienciologia</h3>
             <p>Valor Evolutivo da Enciclopédia da Conscienciologia — Integrando Agendas, Fortalecendo Vínculos. ENCYCLOSSAPIENS e ECTOLAB convidam pesquisadores a submeterem artigos (até 4.500 palavras) até 31/01/2027 para neologus@encyclossapiens.org. Resultado até 07/02/2027; trabalhos selecionados serão publicados na revista Neologus.</p>
@@ -736,154 +752,10 @@
         </div>
       </div>
     </section>
-
-    <!-- ============================================================
-         STICKY CONTROLS
-         ============================================================ -->
-    <div class="agenda-controls" id="controls">
-      <div class="wrap">
-        <div class="agenda-controls__inner">
-
-          <div class="controls-row">
-            <span class="controls-label">Ano</span>
-            <div class="year-tabs" id="yearTabs" role="group" aria-label="Selecionar ano">
-              <!-- Abas geradas em runtime a partir dos eventos (ver script no fim da página) -->
-            </div>
-          </div>
-
-          <div class="controls-row">
-            <span class="controls-label">Categoria</span>
-            <div class="cat-chips" id="catChips" role="group" aria-label="Filtrar por categoria">
-              <!-- CMS AGENDA CATEGORIES START -->
-              <button class="cat-chip on" data-cat="all"><span class="dot"></span>Tudo <span class="count">0</span></button>
-              <button class="cat-chip" data-cat="palestra"><span class="dot"></span>Palestras <span class="count">0</span></button>
-              <button class="cat-chip" data-cat="oficina"><span class="dot"></span>Oficinas <span class="count">0</span></button>
-              <button class="cat-chip" data-cat="programa"><span class="dot"></span>Programas <span class="count">0</span></button>
-              <button class="cat-chip" data-cat="curso-campo"><span class="dot"></span>Cursos de Campo <span class="count">0</span></button>
-              <button class="cat-chip" data-cat="curso-hibrido"><span class="dot"></span>Cursos Híbridos <span class="count">0</span></button>
-              <button class="cat-chip" data-cat="curso-presencial"><span class="dot"></span>Cursos Presenciais <span class="count">0</span></button>
-              <button class="cat-chip" data-cat="curso-online"><span class="dot"></span>Cursos Online <span class="count">0</span></button>
-              <button class="cat-chip" data-cat="verbete"><span class="dot"></span>Verbetes <span class="count">0</span></button>
-              <button class="cat-chip" data-cat="artigo"><span class="dot"></span>Artigos <span class="count">0</span></button>
-              <button class="cat-chip" data-cat="simposio"><span class="dot"></span>Simpósios <span class="count">0</span></button>
-              <button class="cat-chip" data-cat="forum"><span class="dot"></span>Fóruns <span class="count">0</span></button>
-              <button class="cat-chip" data-cat="dinamica"><span class="dot"></span>Dinâmicas <span class="count">0</span></button>
-              <button class="cat-chip" data-cat="encontro"><span class="dot"></span>Encontros <span class="count">0</span></button>
-              <button class="cat-chip" data-cat="escola"><span class="dot"></span>Escolas <span class="count">0</span></button>
-<!-- CMS AGENDA CATEGORIES END -->
-
-            </div>
-          </div>
-
-          <div class="controls-row">
-            <span class="controls-label">Mês</span>
-            <div class="month-pills" id="monthPills" role="group" aria-label="Filtrar por mês">
-              <button class="month-pill on" data-month="all">Ano todo</button>
-              <button class="month-pill" data-month="jan">Jan <span class="mc">0</span></button>
-              <button class="month-pill" data-month="fev">Fev <span class="mc">0</span></button>
-              <button class="month-pill" data-month="mar">Mar <span class="mc">0</span></button>
-              <button class="month-pill" data-month="abr">Abr <span class="mc">0</span></button>
-              <button class="month-pill" data-month="mai">Mai <span class="mc">0</span></button>
-              <button class="month-pill" data-month="jun">Jun <span class="mc">0</span></button>
-              <button class="month-pill" data-month="jul">Jul <span class="mc">0</span></button>
-              <button class="month-pill" data-month="ago">Ago <span class="mc">0</span></button>
-              <button class="month-pill" data-month="set">Set <span class="mc">0</span></button>
-              <button class="month-pill" data-month="out">Out <span class="mc">0</span></button>
-              <button class="month-pill" data-month="nov">Nov <span class="mc">0</span></button>
-              <button class="month-pill" data-month="dez">Dez <span class="mc">0</span></button>
-            </div>
-          </div>
-
-          <div class="controls-row">
-            <span class="controls-label">Baixar</span>
-            <div class="dl-group" role="group" aria-label="Baixar a agenda em PDF, CSV ou Markdown">
-              <button type="button" class="dl-btn" id="dlPdf" title="Baixar as atividades visíveis em PDF">PDF</button>
-              <button type="button" class="dl-btn" id="dlCsv" title="Baixar as atividades visíveis em CSV (planilha)">CSV</button>
-              <button type="button" class="dl-btn" id="dlMd" title="Baixar as atividades visíveis em Markdown">MD</button>
-            </div>
-            <span class="dl-hint" id="dlHint">Baixa as atividades visíveis com os filtros atuais (ano, categoria e mês).</span>
-          </div>
-
-          <div class="agenda-summary">
-            <span>Mostrando <strong id="visCount">0</strong> de <strong id="totCount">0</strong> atividades</span>
-            <button class="reset" id="resetBtn" hidden>✕ Limpar filtros</button>
-          </div>
-
-        </div>
-      </div>
-    </div>
-
-    <!-- ============================================================
-         AGENDA BODY
-         ============================================================ -->
-    <section class="agenda-body">
-      <div class="wrap" id="agenda">
-
-        <!-- CMS AGENDA EVENTS START -->
-        <!-- ============ MARÇO 2027 ============ -->
-        <div class="month-block" data-year="2027" data-month="mar" id="m27-mar">
-          <div class="month-head">
-            <h2>Março</h2><span class="yr">2027</span>
-            <span class="mcount"><b>0</b> atividades</span>
-          </div>
-          <a class="agenda-row" data-cat="curso-hibrido" data-month="mar" data-slug="2027-03-19-parambulatorial" href="/pages/curso-imersao.html">
-            <div class="agenda-row__date"><strong>19–21</strong><span>SEX–DOM</span></div>
-            <div class="agenda-row__body">
-              <div class="agenda-row__labels"><span class="agenda-tag curso-hibrido">Imersão · Parambulatorial</span><span class="state open">Inscrições Abertas</span><span class="vacancies">Até 50 Alunos</span></div>
-              <h3>IECTO - Imersão em Ectoplasmia · Parambulatorial</h3>
-              <p>Imersão em Ectoplasmia Parambulatorial</p>
-            </div>
-            <div class="agenda-row__meta">
-              <span><span class="ico">◆</span> Discernimentum - Foz do Iguaçu - PR</span>
-              <span><span class="ico">◆</span> Sexta, sábado e domingo</span>
-            </div>
-            <div class="agenda-row__status"><span class="price">R$1500 · R$800</span></div>
-            <span class="agenda-row__arr" aria-label="Inscrever-se" title="Inscrever-se">→</span>
-          </a>
-        </div>
-
-        <!-- ============ AGOSTO 2027 ============ -->
-        <div class="month-block" data-year="2027" data-month="ago" id="m27-ago">
-          <div class="month-head">
-            <h2>Agosto</h2><span class="yr">2027</span>
-            <span class="mcount"><b>0</b> atividades</span>
-          </div>
-          <a class="agenda-row" data-cat="artigo" data-month="ago" data-slug="2027-08-13-chamada-de-trabalhos-vi-encontro-de-enciclopedistas-da-conscienciologia" href="https://encyclossapiens.org/atividades/encontro-de-enciclopedistas/">
-            <div class="agenda-row__date"><strong>13–15</strong><span>SEX–DOM</span></div>
-            <div class="agenda-row__body">
-              <div class="agenda-row__labels"><span class="agenda-tag artigo">Chamada de Trabalhos</span><span class="state open">Inscrições Abertas</span></div>
-              <h3>Chamada de Trabalhos · VI Encontro de Enciclopedistas da Conscienciologia</h3>
-              <p>Valor Evolutivo da Enciclopédia da Conscienciologia — Integrando Agendas, Fortalecendo Vínculos. ENCYCLOSSAPIENS e ECTOLAB convidam pesquisadores a submeterem artigos (até 4.500 palavras) até 31/01/2027 para neologus@encyclossapiens.org. Resultado até 07/02/2027; trabalhos selecionados serão publicados na revista Neologus.</p>
-            </div>
-            <div class="agenda-row__meta">
-              <span><span class="ico">◆</span> ENCYCLOSSAPIENS · Foz do Iguaçu - PR</span>
-              <span><span class="ico">◆</span> Submissão até 31/01/2027</span>
-            </div>
-            <div class="agenda-row__status"><span class="price free">Gratuito</span></div>
-            <span class="agenda-row__arr" aria-label="Ver template e submeter" title="Ver template e submeter">→</span>
-          </a>
-        </div>
-<!-- CMS AGENDA EVENTS END -->
-
-
-
-        <!-- Empty state -->
-        <div class="agenda-empty" id="emptyState">
-          <h3>Nada por aqui com esses filtros.</h3>
-          <p>Tente outra categoria ou outro mês — ou veja o ano inteiro.</p>
-          <button class="btn btn-ghost" id="emptyReset">Limpar filtros</button>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ============================================================
-         CTA
-         ============================================================ -->
     <section class="cta-band">
       <div class="wrap cta-band__inner">
-        <h2>As Dinâmicas ocorrem em 8 localidades diferentes <strong style="color:var(--blue);font-weight:700">em 3 Países</strong>. Participe em sua cidade.</h2>
-        <a href="/pages/dinamicas.html" class="btn btn-primary">Verificar Localidades <span class="arrow">→</span></a>
+        <h2>Encontre uma dinâmica na sua cidade.</h2>
+        <a href="/pages/dinamicas.html" class="btn btn-primary">Ver localidades <span class="arrow">→</span></a>
       </div>
     </section>
   </main>
@@ -892,228 +764,6 @@
   <script type="module" src="/assets/chrome.js"></script>
   <script type="module" src="/assets/agenda-download.js"></script>
 
-  <script>
-    (function () {
-      const monthBlocks = Array.from(document.querySelectorAll('.month-block'));
-      const catChips = Array.from(document.querySelectorAll('.cat-chip'));
-      const monthPills = Array.from(document.querySelectorAll('.month-pill'));
-      const yearTabsEl = document.getElementById('yearTabs');
-      const featBtns = Array.from(document.querySelectorAll('.feat'));
-
-      // Destaque: remove em runtime os eventos cuja data já passou (mesmo
-      // comportamento da Home). Se todos passarem, oculta a seção inteira.
-      (function () {
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-        let visiveis = 0;
-        featBtns.forEach(function (btn) {
-          const iso = btn.getAttribute('data-enddate');
-          if (iso) {
-            const end = new Date(iso + 'T00:00:00');
-            if (!isNaN(end.getTime()) && end < today) { btn.style.display = 'none'; return; }
-          }
-          visiveis++;
-        });
-        if (visiveis === 0) {
-          const sec = document.querySelector('.destaques');
-          if (sec) sec.style.display = 'none';
-        }
-      })();
-
-      const emptyState = document.getElementById('emptyState');
-      const resetBtn = document.getElementById('resetBtn');
-      const controls = document.getElementById('controls');
-
-      // Anos: só os que têm eventos (ano sem evento não aparece). Por padrão
-      // mostra o primeiro ano com eventos e os seguintes até somar
-      // MIN_EVENTOS atividades (ou acabarem os anos).
-      const MIN_EVENTOS = 8;
-      const monthKeys = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
-      const now = new Date();
-      const currentYear = String(now.getFullYear());
-      const pastMonths = { [currentYear]: monthKeys.slice(0, now.getMonth()) };
-
-      function yearRows(year) {
-        const out = [];
-        monthBlocks.forEach(b => { if (b.dataset.year === year) out.push.apply(out, b.querySelectorAll('.agenda-row')); });
-        return out;
-      }
-
-      const allYears = Array.from(new Set(
-        monthBlocks.filter(b => b.querySelector('.agenda-row')).map(b => b.dataset.year)
-      )).sort();
-
-      function defaultYears() {
-        const out = [];
-        let total = 0;
-        for (const y of allYears) {
-          out.push(y);
-          total += yearRows(y).length;
-          if (total >= MIN_EVENTOS) break;
-        }
-        return out;
-      }
-
-      yearTabsEl.innerHTML = allYears.map(y =>
-        '<button type="button" class="year-tab" data-year="' + y + '" aria-pressed="false">' + y +
-        ' <span class="yc">' + yearRows(y).length + '</span></button>'
-      ).join('');
-      const yearTabs = Array.from(yearTabsEl.querySelectorAll('.year-tab'));
-
-      const state = { years: defaultYears(), cat: 'all', month: 'all' };
-      const inYears = y => state.years.indexOf(y) !== -1;
-      function selectedRows() {
-        return state.years.reduce((acc, y) => acc.concat(yearRows(y)), []);
-      }
-
-      function recomputeCounts() {
-        const catCounts = { all: 0 };
-        const monthCounts = {};
-        monthBlocks.forEach(b => {
-          if (!inYears(b.dataset.year)) return;
-          b.querySelectorAll('.agenda-row').forEach(r => {
-            catCounts.all++;
-            catCounts[r.dataset.cat] = (catCounts[r.dataset.cat] || 0) + 1;
-            monthCounts[b.dataset.month] = (monthCounts[b.dataset.month] || 0) + 1;
-          });
-        });
-        catChips.forEach(c => {
-          const el = c.querySelector('.count');
-          const n = catCounts[c.dataset.cat] || 0;
-          if (el) el.textContent = n;
-          c.hidden = c.dataset.cat !== 'all' && n === 0;
-        });
-        // Meses passados só fazem sentido quando só o ano atual está selecionado.
-        const past = state.years.length === 1 ? (pastMonths[state.years[0]] || []) : [];
-        monthPills.forEach(p => {
-          if (p.dataset.month === 'all') return;
-          const n = monthCounts[p.dataset.month] || 0;
-          const el = p.querySelector('.mc');
-          if (el) el.textContent = n;
-          p.classList.toggle('is-empty', n === 0);
-          p.classList.toggle('is-past', past.indexOf(p.dataset.month) !== -1);
-        });
-        const yr = selectedRows();
-        const freeN = yr.filter(r => r.querySelector('.price.free')).length;
-        const ht = document.getElementById('hero-total');
-        const hf = document.getElementById('hero-free');
-        if (ht) ht.textContent = yr.length;
-        if (hf) hf.textContent = freeN + ' atividades';
-        document.getElementById('totCount').textContent = yr.length;
-      }
-
-      function apply() {
-        let visible = 0;
-        monthBlocks.forEach(b => {
-          const yearOk = inYears(b.dataset.year);
-          const monthOk = state.month === 'all' || b.dataset.month === state.month;
-          let vis = 0;
-          b.querySelectorAll('.agenda-row').forEach(r => {
-            const catOk = state.cat === 'all' || r.dataset.cat === state.cat;
-            const show = yearOk && monthOk && catOk;
-            r.hidden = !show;
-            if (show) { vis++; visible++; }
-          });
-          b.hidden = !(yearOk && monthOk && vis > 0);
-          const cnt = b.querySelector('.mcount b');
-          if (cnt) cnt.textContent = vis;
-          const marker = b.querySelector('.today-marker');
-          if (marker) marker.style.display = (inYears(currentYear) && state.cat === 'all' && state.month === 'all') ? '' : 'none';
-        });
-        document.getElementById('visCount').textContent = visible;
-        emptyState.classList.toggle('show', visible === 0);
-        resetBtn.hidden = !(state.cat !== 'all' || state.month !== 'all');
-      }
-
-      function setYears(years) {
-        state.years = years.slice().sort();
-        state.month = 'all';
-        state.cat = 'all';
-        yearTabs.forEach(x => {
-          const on = inYears(x.dataset.year);
-          x.classList.toggle('on', on);
-          x.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
-        monthPills.forEach(x => x.classList.toggle('on', x.dataset.month === 'all'));
-        catChips.forEach(x => x.classList.toggle('on', x.dataset.cat === 'all'));
-        recomputeCounts();
-        apply();
-      }
-
-      function scrollToMonth(m) {
-        if (m === 'all') return;
-        const target = state.years
-          .map(y => document.querySelector('.month-block[data-year="' + y + '"][data-month="' + m + '"]'))
-          .find(Boolean);
-        if (!target) return;
-        const offset = (controls ? controls.offsetHeight : 0) + 90;
-        const y = target.getBoundingClientRect().top + window.scrollY - offset;
-        window.scrollTo({ top: y, behavior: 'smooth' });
-      }
-
-      catChips.forEach(c => c.addEventListener('click', () => {
-        state.cat = c.dataset.cat;
-        catChips.forEach(x => x.classList.toggle('on', x === c));
-        apply();
-      }));
-
-      monthPills.forEach(p => p.addEventListener('click', () => {
-        if (p.classList.contains('is-empty')) return;
-        state.month = p.dataset.month;
-        monthPills.forEach(x => x.classList.toggle('on', x === p));
-        apply();
-        scrollToMonth(state.month);
-      }));
-
-      // Abas funcionam como seleção múltipla; sempre fica ao menos um ano.
-      yearTabs.forEach(t => t.addEventListener('click', () => {
-        const y = t.dataset.year;
-        if (inYears(y)) {
-          if (state.years.length > 1) setYears(state.years.filter(x => x !== y));
-        } else {
-          setYears(state.years.concat(y));
-        }
-      }));
-
-      featBtns.forEach(f => f.addEventListener('click', () => {
-        state.cat = 'all';
-        catChips.forEach(x => x.classList.toggle('on', x.dataset.cat === 'all'));
-        if (!inYears(f.dataset.year)) setYears(state.years.concat(f.dataset.year));
-        scrollToMonth(f.dataset.month);
-      }));
-
-      function reset() {
-        state.cat = 'all';
-        state.month = 'all';
-        catChips.forEach(x => x.classList.toggle('on', x.dataset.cat === 'all'));
-        monthPills.forEach(x => x.classList.toggle('on', x.dataset.month === 'all'));
-        apply();
-      }
-      resetBtn.addEventListener('click', reset);
-      document.getElementById('emptyReset').addEventListener('click', reset);
-
-      setYears(state.years);
-
-      // --- Focus on specific event from ?focus=slug ---
-      (function focusEvent() {
-        const params = new URLSearchParams(window.location.search);
-        const slug = params.get('focus');
-        if (!slug) return;
-        const row = document.querySelector('.agenda-row[data-slug="' + CSS.escape(slug) + '"]');
-        if (!row) return;
-        const block = row.closest('.month-block');
-        if (block) block.hidden = false;
-        row.hidden = false;
-        row.classList.add('is-focus');
-        const offset = (controls ? controls.offsetHeight : 0) + 100;
-        const y = row.getBoundingClientRect().top + window.scrollY - offset;
-        setTimeout(() => {
-          window.scrollTo({ top: y, behavior: 'smooth' });
-          setTimeout(() => row.classList.remove('is-focus'), 6000);
-        }, 200);
-      })();
-    })();
-  </script>
+  <script type="module" src="/assets/agenda-filters.js"></script>
 </body>
 </html>
-

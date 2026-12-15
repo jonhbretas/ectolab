@@ -1,0 +1,15 @@
+{
+  "date": "2027-12-02",
+  "durationDays": 0,
+  "title": "Oficina de Ectoplasmologia",
+  "status": "Em breve",
+  "card": {
+    "category": "oficina",
+    "location": "Florianópolis - SC",
+    "time": "19h30 às 21h30"
+  },
+  "inscricao": {
+    "free": true,
+    "page": "/pages/oficina-ectoplasmologia.html"
+  }
+}

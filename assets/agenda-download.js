@@ -1,4 +1,3 @@
-import { jsPDF } from 'jspdf';
 import spaceMidUrl from './fonts/SpaceGrotesk-Medium.ttf?url';
 import spaceBoldUrl from './fonts/SpaceGrotesk-Bold.ttf?url';
 import manropeRegUrl from './fonts/Manrope-Regular.ttf?url';
@@ -98,7 +97,7 @@ function coletarEventos() {
     const descricao = (row.querySelector('.agenda-row__body p') || {}).textContent?.trim() || '';
     const categoria = (row.querySelector('.agenda-tag') || {}).textContent?.trim() || row.dataset.cat || '';
     const status = (row.querySelector('.state') || {}).textContent?.trim() || '';
-    const metas = row.querySelectorAll('.agenda-row__meta span');
+    const metas = row.querySelectorAll('.agenda-row__meta > span');
     const local = textoDe(metas[0]);
     const horario = textoDe(metas[1]);
 
@@ -135,17 +134,17 @@ function coletarEventos() {
       horario,
       preco,
       status,
-      link,
+      link: link ? new URL(link, document.querySelector('link[rel=canonical]').href).href : '',
     });
   });
   return eventos;
 }
 
 function escopoArquivo() {
-  const ano = (document.querySelector('.year-tab.on') || {}).dataset?.year || '';
-  const mes = (document.querySelector('.month-pill.on') || {}).dataset?.month || '';
-  const cat = (document.querySelector('.cat-chip.on') || {}).dataset?.cat || '';
-  let nome = 'agenda-ectolab';
+  const ano = document.getElementById('year').value;
+  const mes = document.getElementById('periodMonth')?.value || '';
+  const cat = document.getElementById('category').value;
+  let nome = 'agenda-ectolab-' + document.querySelector('[data-stream][aria-pressed=true]').dataset.stream;
   if (ano) nome += '-' + ano;
   if (mes && mes !== 'all') nome += '-' + mes;
   else if (cat && cat !== 'all') nome += '-' + cat;
@@ -233,6 +232,7 @@ function rotuloDias(e) {
 }
 
 async function gerarPDF(eventos) {
+  const { jsPDF } = await import('jspdf');
   const doc = new jsPDF({ orientation: 'portrait', unit: 'pt', format: 'a4' });
   if (!fontesProntas) fontesProntas = carregarFontes(doc);
   await fontesProntas;
@@ -264,7 +264,10 @@ async function gerarPDF(eventos) {
     const titulo = wrap(e.titulo, W_CONTEUDO, 'sg', 11.5);
     const descricao = e.descricao ? wrap(e.descricao, W_CONTEUDO, 'mr', 9) : [];
     const metaItens = [e.local, e.horario].filter((v) => v && v !== 'Consultar' && v.trim() !== '');
-    const meta = metaItens.length ? wrap(metaItens.join('   ·   '), W_CONTEUDO - 14, 'jb', 7.5) : [];
+    doc.setFont('mrB', 'normal');
+    doc.setFontSize(9);
+    const priceWidth = e.preco ? doc.getTextWidth(e.preco) + 16 : 0;
+    const meta = metaItens.length ? wrap(metaItens.join('   ·   '), Math.max(120, W_CONTEUDO - 14 - priceWidth), 'jb', 7.5) : [];
     const link = e.link ? wrap(e.link, W_CONTEUDO - 12, 'jb', 6.5) : [];
     const h =
       14 + // respiro superior
@@ -487,7 +490,7 @@ function feedback(msg) {
   hint.textContent = msg;
   clearTimeout(feedback._t);
   feedback._t = setTimeout(() => {
-    hint.textContent = 'Baixa as atividades visíveis com os filtros atuais (ano, categoria e mês).';
+    hint.textContent = 'O arquivo inclui apenas as atividades da seleção atual.';
   }, 3000);
 }
 
@@ -510,10 +513,14 @@ function iniciar() {
           feedback('Nenhuma atividade visível para baixar.');
           return;
         }
+        feedback('Preparando arquivo…');
         const conteudo = await cfg.gerar(eventos);
         const blob = conteudo instanceof Blob ? conteudo : new Blob([conteudo], { type: cfg.tipo });
         baixar(`${escopoArquivo()}.${cfg.ext}`, blob);
         feedback(`Baixado: ${eventos.length} ${eventos.length === 1 ? 'atividade' : 'atividades'}.`);
+      } catch (error) {
+        console.error(error);
+        feedback('Não foi possível gerar o arquivo. Tente novamente.');
       } finally {
         btn.disabled = false;
       }

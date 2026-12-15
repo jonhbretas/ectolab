@@ -85,7 +85,7 @@ ${featured.map((event) => {
     const freeTag = event.free ? '<span class="feat__free">Gratuito</span>' : '';
     const range = eventDateRange(event);
     const endIso = range ? range.end.date.toISOString().slice(0, 10) : '';
-    return `          <button type="button" class="feat${escapeHtml(style)}" data-year="${escapeHtml(event.year)}" data-month="${escapeHtml(event.month)}" data-enddate="${endIso}">
+    return `          <button type="button" class="feat${escapeHtml(style)}" data-year="${escapeHtml(event.year)}" data-month="${escapeHtml(event.month)}" data-slug="${escapeHtml(event.slug)}" data-enddate="${endIso}">
             <div class="feat__tags"><span class="feat__cat">${escapeHtml(event.featuredCategory || event.tag)}</span>${freeTag}</div>
             <h3>${escapeHtml(event.title)}</h3>
             <p>${escapeHtml(event.description)}</p>
@@ -111,22 +111,28 @@ function renderCategoryControls(eventTypes, events) {
   ];
 
   return `<!-- CMS AGENDA CATEGORIES START -->
-              <button class="cat-chip on" data-cat="all"><span class="dot"></span>Tudo <span class="count">0</span></button>
-${controls.map((type) => `              <button class="cat-chip" data-cat="${escapeHtml(type.value)}"><span class="dot"></span>${escapeHtml(type.label)} <span class="count">0</span></button>`).join('\n')}
-<!-- CMS AGENDA CATEGORIES END -->`;
+              <option value="all">Todas as categorias</option>
+${controls.filter(t => usedCategories.has(t.value)).map(t => `              <option value="${escapeHtml(t.value)}">${escapeHtml(t.label)}</option>`).join('\n')}
+              <!-- CMS AGENDA CATEGORIES END -->`;
 }
 
 function renderRow(event) {
   const rowPast = isPast(event) ? ' is-past' : '';
   const stateClass = event.status === 'Inscrições Abertas' ? 'state open' : event.status === 'Vagas preenchidas' ? 'state closed' : 'state';
   const priceClass = event.free ? 'price free' : 'price';
-  const buttonLabel = event.buttonLabel || 'Ver detalhes';
+
   const rowDate = formatRowDate(event);
+  const priceText = event.page && event.modalidades.length
+    ? event.modalidades.filter(m => m.price).map(m => [m.label, m.price].join(': ')).join(' · ')
+    : event.price;
   const vacancies = event.vacancies ? `<span class="vacancies">${escapeHtml(event.vacancies)}</span>` : '';
   // Com Página do evento, o card leva à página do curso (não à loja) — modalidades ficam na página.
   const hasModalidades = event.modalidades && event.modalidades.length >= 2 && !event.page;
   const linkTarget = event.page || event.href || '/pages/atividades.html';
 
+  const buttonLabel = linkTarget === '/pages/cursos.html' ? 'Ver cursos'
+    : linkTarget === '/pages/atividades.html' ? 'Ver atividades'
+    : event.page ? 'Ver detalhes' : event.buttonLabel || 'Ver detalhes';
   if (hasModalidades) {
     const modalidadesHtml = event.modalidades.map((m) => {
       const btnLabel = m.buttonLabel || m.label || 'Inscrever-se';
@@ -138,15 +144,15 @@ function renderRow(event) {
     }).join('\n');
 
     return `          <div class="agenda-row agenda-row--multi${rowPast}" data-cat="${escapeHtml(event.category)}" data-month="${escapeHtml(event.month)}" data-slug="${escapeHtml(event.slug)}">
-            <div class="agenda-row__date"><strong>${escapeHtml(rowDate.day)}</strong><span>${escapeHtml(rowDate.weekday)}</span></div>
+            <div class="agenda-row__date"><b>${escapeHtml(event.month)}</b><strong>${escapeHtml(rowDate.day)}</strong><span>${escapeHtml(rowDate.weekday)}</span></div>
             <div class="agenda-row__body">
               <div class="agenda-row__labels"><span class="agenda-tag ${escapeHtml(event.category)}">${escapeHtml(event.tag)}</span><span class="${stateClass}">${escapeHtml(event.status)}</span>${vacancies}</div>
               <h3>${escapeHtml(event.title)}</h3>
               <p>${escapeHtml(event.description)}</p>
             </div>
             <div class="agenda-row__meta">
-              <span><span class="ico">◆</span> ${escapeHtml(event.location || '')}</span>
-              <span><span class="ico">◆</span> ${escapeHtml(event.time || '')}</span>
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> ${escapeHtml(event.location || '')}</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> ${escapeHtml(event.time || '')}</span>
             </div>
             <div class="agenda-row__status agenda-row__status--multi">
 ${modalidadesHtml}
@@ -155,18 +161,18 @@ ${modalidadesHtml}
   }
 
   return `          <a class="agenda-row${rowPast}" data-cat="${escapeHtml(event.category)}" data-month="${escapeHtml(event.month)}" data-slug="${escapeHtml(event.slug)}" href="${escapeHtml(linkTarget)}">
-            <div class="agenda-row__date"><strong>${escapeHtml(rowDate.day)}</strong><span>${escapeHtml(rowDate.weekday)}</span></div>
+            <div class="agenda-row__date"><b>${escapeHtml(event.month)}</b><strong>${escapeHtml(rowDate.day)}</strong><span>${escapeHtml(rowDate.weekday)}</span></div>
             <div class="agenda-row__body">
               <div class="agenda-row__labels"><span class="agenda-tag ${escapeHtml(event.category)}">${escapeHtml(event.tag)}</span><span class="${stateClass}">${escapeHtml(event.status)}</span>${vacancies}</div>
               <h3>${escapeHtml(event.title)}</h3>
               <p>${escapeHtml(event.description)}</p>
             </div>
             <div class="agenda-row__meta">
-              <span><span class="ico">◆</span> ${escapeHtml(event.location || '')}</span>
-              <span><span class="ico">◆</span> ${escapeHtml(event.time || '')}</span>
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> ${escapeHtml(event.location || '')}</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> ${escapeHtml(event.time || '')}</span>
             </div>
-            <div class="agenda-row__status"><span class="${priceClass}">${escapeHtml(event.price)}</span></div>
-            <span class="agenda-row__arr" aria-label="${escapeHtml(buttonLabel)}" title="${escapeHtml(buttonLabel)}">→</span>
+            <div class="agenda-row__status"><span class="${priceClass}">${escapeHtml(priceText)}</span></div>
+            <span class="agenda-row__arr">${escapeHtml(buttonLabel)} <svg aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>`;
 }
 
@@ -256,6 +262,7 @@ function updatePage(events, eventTypes) {
 //
 function generateAgendaDataFile(events) {
 const mapped = events.map((event) => ({
+    category:  event.category,
     slug:      event.slug || '',
     date:      event.date || '',
     durationDays: event.durationDays || 0,

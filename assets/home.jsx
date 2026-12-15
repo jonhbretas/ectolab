@@ -478,7 +478,7 @@ function eventKey(event) {
 }
 
 function selectHomeEvents(events) {
-  const upcoming = events.filter(isUpcomingEvent);
+  const upcoming = events.filter(e => !['oficina', 'dinamica'].includes(e.category) && isUpcomingEvent(e));
 
   const destaques = [...upcoming.filter(e => e.pinHome), ...upcoming.filter(e => e.featured && !e.pinHome)]
     .sort((a, b) => {
@@ -495,6 +495,7 @@ function selectHomeEvents(events) {
   const proximos = upcoming
     .filter(e => !destaqueKeys.has(eventKey(e)))
     .sort((a, b) => (parseEventDate(a.date)?.getTime() || 0) - (parseEventDate(b.date)?.getTime() || 0))
+    .filter((e, i, list) => list.findIndex(item => item.titulo === e.titulo && item.local === e.local) === i)
     .slice(0, 5);
 
   return { destaques, proximos };
@@ -525,7 +526,7 @@ function ProximosEventos() {
           <div className="home-destaques">
             <div className="prox-eventos__head">
               <div className="eyebrow"><span className="dot"></span>DESTAQUES &nbsp;·&nbsp; NÃO PERCA</div>
-              <a href="pages/agenda.html" className="link-arrow">Ver agenda completa →</a>
+              <a href="pages/agenda.html?grupo=tudo" className="link-arrow">Ver agenda completa →</a>
             </div>
             <div className="home-destaques__grid">
               {destaques.map((e, i) => (
@@ -548,8 +549,8 @@ function ProximosEventos() {
 
         <div className="home-proximos">
           <div className="prox-eventos__head">
-            <div className="eyebrow"><span className="dot"></span>PRÓXIMAS ATIVIDADES</div>
-            <a href="pages/agenda.html" className="link-arrow">Ver agenda completa →</a>
+            <div className="eyebrow"><span className="dot"></span>PRÓXIMOS CURSOS E EVENTOS</div>
+            <a href="pages/agenda.html?grupo=tudo" className="link-arrow">Ver agenda completa →</a>
           </div>
           <div className="prox-eventos__rail">
             {proximos.map((e, i) => (

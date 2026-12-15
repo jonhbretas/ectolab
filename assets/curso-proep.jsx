@@ -1,3 +1,4 @@
+import { eventos } from './agenda-data.js';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 
@@ -72,6 +73,7 @@ function App() {
                 <div className="col gap-16">
                   {[
                     ['Modalidade', 'Presencial (Apenas 4 vagas)'],
+                    ['Turmas', eventos.filter(e => e.page === '/pages/curso-proep.html').map(e => e.date.split('-').reverse().join('/')).join(' · ')],
                     ['Dias', 'Sexta, Sábado e Domingo'],
                     ['Horários', 'Sex 14h-22h | Sáb 08h-17h30 | Dom 08h-17h'],
                     ['Local', 'Espaço Bioenergologia – CEAEC'],

@@ -1,0 +1,15 @@
+{
+  "date": "2028-07-14",
+  "durationDays": 2,
+  "title": "Fórum Internacional de Ectoplasmologia e Paracirurgia",
+  "status": "Em breve",
+  "card": {
+    "category": "forum",
+    "location": "Local a confirmar",
+    "time": "Horário a confirmar"
+  },
+  "inscricao": {
+    "page": "/pages/atividades.html",
+    "buttonLabel": "Ver detalhes"
+  }
+}

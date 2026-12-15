@@ -1,0 +1,15 @@
+{
+  "date": "2027-07-20",
+  "durationDays": 4,
+  "title": "VII Semana da Ectoplasmologia",
+  "status": "Em breve",
+  "card": {
+    "category": "encontro",
+    "location": "Local a confirmar",
+    "time": "Horário a confirmar"
+  },
+  "inscricao": {
+    "page": "/pages/atividades.html",
+    "buttonLabel": "Ver detalhes"
+  }
+}

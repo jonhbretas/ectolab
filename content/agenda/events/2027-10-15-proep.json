@@ -1,0 +1,14 @@
+{
+  "date": "2027-10-15",
+  "durationDays": 2,
+  "title": "Programa de Estimulação Parapsíquica Ectoplásmica",
+  "status": "Inscrições Abertas",
+  "card": {
+    "vacancies": "4 vagas por turma"
+  },
+  "inscricao": {
+    "page": "/pages/curso-proep.html",
+    "free": false
+  },
+  "model": "proep"
+}
