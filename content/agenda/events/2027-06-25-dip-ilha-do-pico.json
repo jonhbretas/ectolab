@@ -1,0 +1,15 @@
+{
+  "date": "2027-06-25",
+  "durationDays": 0,
+  "title": "DIP · Dinâmica Interassistencial de Paracirurgia · Ilha do Pico",
+  "status": "Data a confirmar",
+  "card": {
+    "category": "dinamica",
+    "location": "Ilha do Pico - Portugal",
+    "time": "Horário a confirmar"
+  },
+  "inscricao": {
+    "page": "/pages/dinamica.html?loc=portugal",
+    "buttonLabel": "Ver detalhes"
+  }
+}

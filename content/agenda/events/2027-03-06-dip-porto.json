@@ -1,0 +1,15 @@
+{
+  "date": "2027-03-06",
+  "durationDays": 0,
+  "title": "DIP · Dinâmica Interassistencial de Paracirurgia · Porto",
+  "status": "Em breve",
+  "card": {
+    "category": "dinamica",
+    "location": "Porto - Portugal",
+    "time": "Horário a confirmar"
+  },
+  "inscricao": {
+    "page": "/pages/dinamica.html?loc=portugal",
+    "buttonLabel": "Ver detalhes"
+  }
+}

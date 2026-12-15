@@ -6,44 +6,42 @@ import ReactDOM from 'react-dom/client';
 const DIP_LOCATIONS = {
   poa: {
     name: "Porto Alegre (RS)", title: "DIP em Porto Alegre (RS)",
-    dates: eventos.filter(e => e.category === 'dinamica' && e.local.includes('Porto Alegre'))
-      .map(e => e.date.split('-').reverse().join('/')),
     time: "A confirmar", local: "Porto Alegre, RS"
   },
   alemanha: {
     name: "Alemanha", title: "DIP na Alemanha", vagas: "Poucas vagas",
-    dates: ["17/05/2026"], time: "12h00 – 17h00",
+    time: "12h00 – 17h00",
     local: "Ibis Hotel Frankfurt Messe West – Breitenbachstrabe 7, 60487 Frankfurt com o U-Bahn U6 e U7 até “Industriehof”.",
     price: "€ 25,00", contact: "(+49) 176 6111-3114"
   },
   portugal: {
     name: "Portugal", title: "DIP em Portugal", vagas: "Poucas vagas",
     places: [
-      { subtitle: "Porto – Sta M da Feira", dates: ["14/03/2026"], time: "12h00 às 17h00", price: "€ 25,00" },
-      { subtitle: "Madalena (Açores) – Ilha do Pico", dates: ["18/04/2026"], time: "12h00 às 17h00", local: "Auditório Municipal da Madalena – Rua 8 de Março 9950-332, Madalena, Ilha do Pico – Açores.", contact: "+351 919452388", price: "€ 25,00" }
+      { subtitle: "Porto – Sta M da Feira", city: "Porto", time: "12h00 às 17h00", price: "€ 25,00" },
+      { subtitle: "Madalena (Açores) – Ilha do Pico", city: "Ilha do Pico", time: "12h00 às 17h00", local: "Auditório Municipal da Madalena – Rua 8 de Março 9950-332, Madalena, Ilha do Pico – Açores.", contact: "+351 919452388", price: "€ 25,00" }
     ]
   },
   brasilia: {
     name: "Brasília (DF)", title: "DIP em Brasília (DF)", vagas: "Poucas vagas",
-    dates: ["26/06/2026", "21/08/2026", "13/11/2026"], time: "19h00 – 22h00",
+    time: "19h00 – 22h00",
     local: "Ed. Embassy Tower, Sala 525 SRTVS, Bloco K – Asa Sul, Brasília/DF",
     price: "R$ 90,00", contact: "(61) 98282-0111", link: "www.cursosonline.iipc.org"
   },
   curitiba: {
     name: "Curitiba (PR)", title: "DIP em Curitiba (PR)", vagas: "Somente 40 vagas",
-    dates: ["27/02/2026", "27/03/2026", "24/04/2026", "29/05/2026", "26/06/2026", "31/07/2026", "28/08/2026", "18/09/2026", "30/10/2026", "27/11/2026"], time: "18h30 – 22h00",
+    time: "18h30 – 22h00",
     local: "Ed. Gallery, Rua Visconde de Nácar, 1505, Piso L – Centro, Curitiba / PR",
     price: "R$ 95,00", link: "store.conscienciologia.org.br/?produto=cursos&q=dinamica+curitiba"
   },
   floripa: {
     name: "Florianópolis (SC)", title: "DIP em Florianópolis (SC)", vagas: "Poucas vagas",
-    dates: ["27/02/2026", "27/03/2026", "24/04/2026", "29/05/2026", "26/06/2026", "31/07/2026", "28/08/2026", "25/09/2026", "30/10/2026", "27/11/2026", "18/12/2026"], time: "19h00 às 22h00",
+    time: "19h00 às 22h00",
     local: "Sala da Orthocognitivus – Av. Rio Branco, nº 380, Sala 602 – Ed. Barra Sul, Centro – Florianópolis",
     price: "R$ 90,00", link: "orthocognitivus.org/loja"
   },
   foz: {
     name: "Foz do Iguaçu (PR)", title: "DIP em Foz do Iguaçu (PR)", vagas: "",
-    dates: ["Sexta-feiras"], time: "19h00 – 22h00",
+    time: "19h00 – 22h00",
     local: "CEAC – Polo Discernimentum. Av. Felipe Wandscheer, 5511 – Bairro Cognópolis – Foz do Iguaçu, PR",
     price: "R$ 40,00 (avulso)",
     recomenda: [
@@ -57,13 +55,13 @@ const DIP_LOCATIONS = {
   },
   rj: {
     name: "Rio de Janeiro (RJ)", title: "DIP no Rio de Janeiro (RJ)", vagas: "Poucas vagas",
-    dates: ["06/03/2026", "10/04/2026", "08/05/2026", "12/06/2026", "03/07/2026", "07/08/2026", "11/09/2026", "06/11/2026"], time: "19h00 – 22h00",
+    time: "19h00 – 22h00",
     local: "Av. Nossa Sra. de Copacabana, 919 – Sala 201 – Copacabana – RJ",
     price: "R$ 90,00", contact: "(22) 9 9224-7211", link: "store.conscienciologia.org.br"
   },
   sp: {
     name: "São Paulo (SP)", title: "DIP em São Paulo", vagas: "Somente 35 vagas",
-    dates: ["16/01/2026", "06/02/2026", "06/03/2026", "10/04/2026", "08/05/2026", "12/06/2026", "03/07/2026", "14/08/2026", "11/09/2026", "02/10/2026", "13/11/2026", "04/12/2026"], time: "19h15 – 22h00 (Chegar até 19:10)",
+    time: "19h15 – 22h00 (Chegar até 19:10)",
     local: "Policons São Paulo – Rua Estela, 515 – Bloco F – CJ161 – Bairro Paraíso. São Paulo – SP",
     price: "R$ 90,00", contact: "+55 (11) 99777-9616", email: "policonssp@policonssp.org"
   }
@@ -72,8 +70,9 @@ const DIP_LOCATIONS = {
 function App() {
   // Define a cidade via parâmetro da URL (ex: ?loc=sp)
   const urlParams = new URLSearchParams(window.location.search);
-  const locCode = urlParams.get('loc') || 'foz';
-  const data = DIP_LOCATIONS[locCode] || DIP_LOCATIONS['foz'];
+  const locCode = Object.hasOwn(DIP_LOCATIONS, urlParams.get('loc')) ? urlParams.get('loc') : 'foz';
+  const data = DIP_LOCATIONS[locCode];
+  const dates = eventos.filter(e => e.category === 'dinamica' && e.page === `/pages/dinamica.html?loc=${locCode}`);
 
   return (
     <>
@@ -108,6 +107,7 @@ function App() {
             <div>
               <div className="glass-teal" style={{ padding: 32, position: 'sticky', top: 100, borderRadius: 'var(--r-lg)' }}>
                 <h3 className="h3" style={{ color: 'var(--white)', marginBottom: 24 }}>Informações Importantes</h3>
+                <p style={{fontSize:14}}>Confirme o horário, o endereço e o valor com a organização local antes de se inscrever.</p>
                 
                 {data.places ? (
                   <div className="col gap-24">
@@ -115,7 +115,7 @@ function App() {
                       <div key={i} style={{ borderBottom: i !== data.places.length - 1 ? '1px dashed rgba(255,255,255,0.2)' : 'none', paddingBottom: 16 }}>
                         <h4 className="specimen" style={{ color: 'var(--gold)', marginBottom: 12 }}>{place.subtitle}</h4>
                         <div className="col gap-12">
-                          {place.dates && <InfoRow label="Próximas DIPs" val={<DateBoxes dates={place.dates} />} />}
+                          <DateBoxes dates={dates.filter(e => e.local.split(' - ')[0] === place.city)} />
                           {place.time && <InfoRow label="Horário" val={place.time} />}
                           {place.local && <InfoRow label="Local" val={place.local} />}
                           {place.contact && <InfoRow label="Contato" val={<ContactLink phone={place.contact} city={data.name} />} />}
@@ -126,7 +126,7 @@ function App() {
                   </div>
                 ) : (
                   <div className="col gap-16">
-                    {data.dates && <InfoRow label="Datas" val={<DateBoxes dates={data.dates} />} />}
+                    <DateBoxes dates={dates} />
                     {data.time && <InfoRow label="Horário" val={data.time} />}
                     {data.local && <InfoRow label="Local" val={data.local} />}
                     {data.contact && <InfoRow label="Contato" val={<ContactLink phone={data.contact} city={data.name} />} />}
@@ -202,13 +202,26 @@ function InfoRow({ label, val }) {
 }
 
 function DateBoxes({ dates }) {
+  const [expanded, setExpanded] = React.useState(false);
+  if (!dates.length) return <InfoRow label="Datas" val="Sem datas previstas" />;
+  const shown = expanded ? dates : dates.slice(0, 6);
   return (
-    <div className="flex" style={{ gap: '6px', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
-      {dates.map((d, i) => (
-        <span key={i} className="mono" style={{ background: 'rgba(255,255,255,0.15)', border: '1px solid rgba(255,255,255,0.2)', borderRadius: 'var(--r-sm)', padding: '4px 8px', fontSize: '12.5px', color: 'var(--white)' }}>
-          {d}
-        </span>
-      ))}
+    <div style={{borderBottom:'1px dashed rgba(255,255,255,0.2)',paddingBottom:14}}>
+      <div className="specimen" style={{color:'var(--gold)',marginBottom:10}}>Próximas DIPs</div>
+      <div className="flex" style={{gap:6,flexWrap:'wrap'}}>
+        {shown.map(e => (
+          <span key={e.slug} className="mono" style={{background:'rgba(255,255,255,.15)',borderRadius:'var(--r-sm)',padding:'4px 8px',fontSize:12.5}}>
+            <time dateTime={e.date}>{e.date.split('-').reverse().join('/')}</time>
+            {e.status === 'Data a confirmar' && <strong style={{display:'block',color:'var(--orange-soft)'}}>{e.status}</strong>}
+          </span>
+        ))}
+      </div>
+      {dates.length > 6 && (
+        <button type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}
+          style={{background:'none',border:0,padding:'10px 0 0',color:'inherit',textDecoration:'underline'}}>
+          {expanded ? 'Mostrar menos datas' : `Ver todas as ${dates.length} datas`}
+        </button>
+      )}
     </div>
   );
 }

@@ -3,6 +3,7 @@ const all = selector => [...document.querySelectorAll(selector)];
 const year = byId('year');
 const month = byId('periodMonth');
 const category = byId('category');
+const city = byId('city');
 const search = byId('search');
 const free = byId('freeOnly');
 const streams = all('[data-stream]');
@@ -15,16 +16,22 @@ const events = all('.agenda-row').map(row => ({
   year: row.closest('.month-block').dataset.year,
   month: row.dataset.month,
   category: row.dataset.cat,
+  city: row.dataset.cat === 'dinamica' ? row.querySelector('.agenda-row__meta span').textContent.trim() : '',
   group: groups.includes(row.dataset.cat) ? row.dataset.cat : 'cursos',
   free: !!row.querySelector('.price.free'),
   text: normalize(row.textContent),
 }));
 const years = [...new Set(events.map(e => e.year))].sort();
 const params = new URLSearchParams(location.search);
-const target = events.find(e => e.row.dataset.slug === params.get('focus'));
+const focusSlug = params.get('focus');
+// Antes da escala nacional, os links de Porto Alegre não incluíam a cidade.
+const target = events.find(e => e.row.dataset.slug === focusSlug)
+  || events.find(e => e.row.dataset.slug === focusSlug + '-porto-alegre');
 let group = target?.group || params.get('grupo') || 'cursos';
 
 for (const y of years) year.add(new Option(y,y));
+const cities = [...new Set(events.map(e => e.city).filter(Boolean))].sort((a,b) => a.localeCompare(b,'pt-BR'));
+for (const name of cities) city.add(new Option(name,name));
 for (const [index, key] of ['all', ...months].entries()) {
   const button = document.createElement('button');
   if (index) {
@@ -41,6 +48,7 @@ for (const [index, key] of ['all', ...months].entries()) {
 
 function clearFilters() {
   month.value = category.value = 'all';
+  city.value = '';
   search.value = '';
   free.checked = false;
 }
@@ -49,7 +57,7 @@ function updateURL() {
   const url = new URL(location.href);
   url.searchParams.delete('focus');
   const filters = {grupo:group, ano:year.value, mes:month.value, categoria:category.value,
-    busca:search.value.trim(), gratis:free.checked ? '1' : ''};
+    cidade:city.value, busca:search.value.trim(), gratis:free.checked ? '1' : ''};
   for (const [key,value] of Object.entries(filters)) {
     if (!value || value === 'all') url.searchParams.delete(key);
     else url.searchParams.set(key,value);
@@ -69,15 +77,27 @@ function apply(navigate = false) {
     btn.setAttribute('aria-pressed',key === group);
   }
   const pool = period.filter(e => inGroup(e,group));
+  for (const btn of highlights) {
+    btn.hidden = new Date(btn.dataset.enddate + 'T00:00:00') < today ||
+      !pool.some(e => e.row.dataset.slug === btn.dataset.slug);
+  }
+  document.querySelector('.destaques').hidden = highlights.every(btn => btn.hidden);
   for (const option of category.options) {
     option.hidden = option.value !== 'all' && !pool.some(e => e.category === option.value);
   }
   if (!category.value || category.selectedOptions[0].hidden) category.value='all';
   byId('categoryRow').hidden = groups.includes(group);
+  const isDip = group === 'dinamica' || category.value === 'dinamica';
+  byId('cityRow').hidden = !isDip;
+  for (const option of city.options) {
+    option.hidden = !!option.value && !pool.some(e => e.city === option.value);
+  }
+  if (!isDip || !city.value || city.selectedOptions[0].hidden) city.value = '';
   const words = normalize(search.value).split(/\s+/);
   const matches = e => words.every(word => e.text.includes(word));
   const filtered = pool.filter(e =>
     (category.value === 'all' || category.value === e.category) &&
+    (!city.value || city.value === e.city) &&
     (!free.checked || e.free) && matches(e));
   for (const [index,option] of [...month.options].entries()) {
     const btn = byId('months').children[index];
@@ -93,7 +113,7 @@ function apply(navigate = false) {
     block.hidden = n === 0;
     block.querySelector('.mcount').textContent = countText(n);
   }
-  byId('dipNote').hidden = group !== 'dinamica' && category.value !== 'dinamica';
+  byId('dipNote').hidden = !isDip;
   byId('visCount').textContent = countText(visible.size);
   byId('exportSelection').textContent = year.value + ' · ' + month.selectedOptions[0].text + ' · ' + countText(visible.size);
   byId('download').disabled = !visible.size;
@@ -106,7 +126,7 @@ function apply(navigate = false) {
       : 'Tente outro termo ou consulte a programação do ano inteiro.';
     byId('emptyReset').textContent = elsewhere ? 'Mostrar resultados' : 'Ver todas as atividades';
   }
-  byId('resetBtn').hidden = !search.value && !free.checked && month.value === 'all' && category.value === 'all';
+  byId('resetBtn').hidden = !city.value && !search.value && !free.checked && month.value === 'all' && category.value === 'all';
   if (navigate) {
     updateURL();
     if (byId('agenda').getBoundingClientRect().top < 0) byId('controls').scrollIntoView();
@@ -119,7 +139,7 @@ streams.forEach(btn => btn.onclick = () => {
   apply(true);
 });
 year.onchange = () => { clearFilters(); apply(true); };
-month.onchange = category.onchange = free.onchange = () => apply(true);
+month.onchange = category.onchange = city.onchange = free.onchange = () => apply(true);
 search.oninput = () => apply(true);
 byId('resetBtn').onclick = () => { clearFilters(); apply(true); };
 byId('emptyReset').onclick = () => {
@@ -147,17 +167,17 @@ function showEvent(event) {
 
 const today = new Date();
 today.setHours(0,0,0,0);
-for (const btn of all('.feat')) {
-  btn.hidden = new Date(btn.dataset.enddate + 'T00:00:00') < today;
+const highlights = all('.feat');
+for (const btn of highlights) {
   btn.onclick = () => {
     showEvent(events.find(e => e.row.dataset.slug === btn.dataset.slug));
     updateURL();
   };
 }
-document.querySelector('.destaques').hidden = !document.querySelector('.feat:not([hidden])');
 year.value = target?.year || (years.includes(params.get('ano')) ? params.get('ano') : years[0]);
 month.value = months.includes(params.get('mes')) ? params.get('mes') : 'all';
 category.value = params.get('categoria') || 'all';
+city.value = params.get('cidade') || '';
 search.value = params.get('busca') || '';
 free.checked = params.get('gratis') === '1';
 apply();

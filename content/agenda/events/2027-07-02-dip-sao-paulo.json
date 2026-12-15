@@ -1,0 +1,15 @@
+{
+  "date": "2027-07-02",
+  "durationDays": 0,
+  "title": "DIP · Dinâmica Interassistencial de Paracirurgia · São Paulo",
+  "status": "Em breve",
+  "card": {
+    "category": "dinamica",
+    "location": "São Paulo - SP",
+    "time": "Horário a confirmar"
+  },
+  "inscricao": {
+    "page": "/pages/dinamica.html?loc=sp",
+    "buttonLabel": "Ver detalhes"
+  }
+}

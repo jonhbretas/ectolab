@@ -1,0 +1,15 @@
+{
+  "date": "2027-07-30",
+  "durationDays": 0,
+  "title": "DIP · Dinâmica Interassistencial de Paracirurgia · Florianópolis",
+  "status": "Em breve",
+  "card": {
+    "category": "dinamica",
+    "location": "Florianópolis - SC",
+    "time": "Horário a confirmar"
+  },
+  "inscricao": {
+    "page": "/pages/dinamica.html?loc=floripa",
+    "buttonLabel": "Ver detalhes"
+  }
+}
