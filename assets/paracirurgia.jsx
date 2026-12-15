@@ -1,5 +1,6 @@
 
 import React, { useState } from 'react';
+import './paracirurgia.css';
 import ReactDOM from 'react-dom/client';
 
 /**
@@ -39,42 +40,45 @@ const FAQ_ITENS = [
 
 function HeroParacirurgia() {
   return (
-    <section className="section" style={{ paddingTop: '80px' }}>
-      <div className="wrap">
-        <div className="eyebrow">
-          <span className="dot"></span>
-          CIÊNCIA & ASSISTÊNCIA &nbsp;·&nbsp; ECTOPLASMOLOGIA
-        </div>
-        <h1 className="h-display" style={{ marginTop: 24 }}>
-          O que é <br />
-          <strong style={{ color: "var(--teal)", fontWeight: 700 }}>Paracirurgia</strong>?
-        </h1>
-        <div className="grid g2 gap-48" style={{ marginTop: 28, alignItems: 'start' }}>
+    <section className="para-hero">
+      <div className="atmosphere" aria-hidden="true" />
+      <div className="wrap para-intro">
+        <div>
+          <div className="eyebrow"><span className="dot" />Ciência & assistência · Ectoplasmologia</div>
+          <h1 className="h-display">O que é<br /><em>Paracirurgia</em>?</h1>
           <p className="lede">
             A paracirurgia é a intervenção energética de caráter paraterapêutico visando realizar 
             desbloqueios psicossomáticos e reestabelecer o bem-estar e a saúde das consciências 
             intrafísicas e extrafísicas assistidas tendo por base o <strong>ectoplasma</strong>.
           </p>
-          <div className="col gap-16">
+          <div className="flex gap-12 para-actions">
+            <a href="https://sistema.ectolab.org/pedido-paracirurgia" target="_blank" rel="noreferrer" className="btn btn-orange">
+              Solicitar Paracirurgia <span className="arrow">↗</span>
+            </a>
+            <a href="#como-participar" className="btn btn-ghost">
+              Como participar da DIP
+            </a>
+          </div>
+        </div>
+        <aside className="glass para-dip">
+          <svg viewBox="0 0 480 108" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            {Array.from({length:24}, (_,i) => (
+              <ellipse key={i} cx="240" cy="54" rx={100+i*5} ry={16+i*1.55}
+                transform={`rotate(${i*1.1-13} 240 54)`} fill="none" stroke="currentColor" strokeWidth=".85" />
+            ))}
+            <g fill="var(--gold)"><circle cx="240" cy="54" r="6"/><circle cx="92" cy="24" r="3"/><circle cx="377" cy="83" r="4"/></g>
+          </svg>
+          <div>
+            <h2 className="h3">Participação na DIP</h2>
             <p>
               Aqueles que desejam estudar e aprimorar seu parapsiquismo (de modo assistencial) podem participar 
               presencialmente da Dinâmica Interassistencial de Paracirurgia como doadores 
               de energia e/ou acopladores das consciências extrafísicas e intrafísicas enfermas. 
               Todos somos capazes de assistir, tendo identificado ou não algum grau de domínio parapsíquico.
             </p>
-            <div className="tag soft" style={{ alignSelf: 'start' }}>
-              Pré-requisito: Conhecer a técnica do estado vibracional
-            </div>
+            <p className="para-requirement"><strong>Pré-requisito</strong>Conhecer a técnica do estado vibracional</p>
           </div>
-        </div>
-        <div className="flex gap-16" style={{ marginTop: 40, flexWrap: 'wrap' }}>
-          <a href="https://sistema.ectolab.org/pedido-paracirurgia" target="_blank" rel="noreferrer" className="btn btn-orange">
-            Solicitar Paracirurgia <span className="arrow">↗</span>
-          </a>
-          <a href="#como-participar" className="btn btn-ghost">
-            Como participar da DIP
-          </a>
-        </div>
+        </aside>
       </div>
     </section>
   );
@@ -120,7 +124,7 @@ function EntendaSeccao() {
           <div className="grid g2 gap-24">
             {PROTOCOLO_PASSOS.map(p => (
               <div key={p.n} className="card" style={{ padding: '24px' }}>
-                <span className="mono" style={{ color: 'var(--orange)', fontWeight: 600 }}>/{p.n}</span>
+                <span className="mono" style={{ color: 'var(--teal)', fontWeight: 600 }}>{p.n}</span>
                 <h3 className="h4" style={{ margin: '12px 0 8px' }}>{p.t}</h3>
                 <p style={{ fontSize: '14px', lineHeight: '1.5', color: 'var(--ink-3)' }}>{p.d}</p>
               </div>
@@ -165,7 +169,7 @@ function ComoFunciona() {
           <div className="card" style={{ padding: 8, background: 'var(--paper-2)' }}>
             <div style={{ position: 'relative', paddingBottom: '56.25%', height: 0, overflow: 'hidden', borderRadius: 'var(--r-md)' }}>
               <iframe 
-                src="https://www.youtube.com/embed/ooaHsmZIows" 
+                loading="lazy" src="https://www.youtube.com/embed/ooaHsmZIows"
                 title="Vídeo Explicativo DIP"
                 style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', border: 0 }} 
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
@@ -223,7 +227,7 @@ function ComoParticipar() {
             <span className="specimen">MODALIDADE 02</span>
             <h3 className="h3" style={{ margin: '16px 0' }}>Doador ou Acoplador Presencial</h3>
             <p style={{ fontSize: '14.5px', color: 'var(--ink-2)' }}>Quem deseja exercer seu parapsiquismo de forma assistencial. Inscrição via loja. O valor custeia aluguel da sala, materiais, logística dos Epicons e financiamento de pesquisas científicas.</p>
-            <a href="/pages/dinamicas.html" target="_blank" className="link-arrow" style={{ color: 'var(--orange)', borderColor: 'var(--orange)', marginTop: 'auto', alignSelf: 'flex-start' }}>Verificar Localidades →</a>
+            <a href="/pages/dinamicas.html" target="_blank" className="link-arrow" style={{ marginTop: 'auto', alignSelf: 'flex-start' }}>Verificar Localidades →</a>
           </div>
 
           <div className="card" style={{ padding: '32px' }}>
@@ -250,7 +254,7 @@ function FormularioSolicitacao() {
   return (
     <section className="section" id="solicitar">
       <div className="wrap">
-        <div className="glass-teal" style={{ padding: '64px', borderRadius: 'var(--r-lg)' }}>
+        <div className="glass-teal" style={{ padding: 'clamp(18px, 5vw, 64px)', borderRadius: 'var(--r-lg)' }}>
           <div className="grid g2 gap-48">
             <div>
               <div className="eyebrow" style={{ color: 'var(--orange)' }}>
@@ -271,7 +275,7 @@ function FormularioSolicitacao() {
                 </div>
               </div>
             </div>
-            <div className="glass flex col center" style={{ padding: '48px 32px', borderRadius: 'var(--r-md)', justifyContent: 'center', textAlign: 'center' }}>
+            <div className="glass flex col center" style={{ padding: 'clamp(16px, 3vw, 32px)', borderRadius: 'var(--r-md)', justifyContent: 'center', textAlign: 'center' }}>
               <p className="lede" style={{ marginBottom: 24 }}>
                 Os agendamentos são realizados através de nossa plataforma externa dedicada.
               </p>
@@ -311,16 +315,13 @@ function FAQParacirurgia() {
           </div>
           <div className="col gap-12">
           {items.map((item, i) => (
-            <div key={i} className="card" style={{ cursor: 'pointer', border: open === i ? '1px solid var(--teal)' : '1px solid var(--line)' }} onClick={() => setOpen(open === i ? -1 : i)}>
-              <div className="flex between center" style={{ padding: '20px 24px' }}>
-                <h4 className="h4" style={{ paddingRight: '24px' }}>{item.q}</h4>
-                <span className="mono" style={{ fontSize: '20px' }}>{open === i ? '−' : '+'}</span>
-              </div>
-              {open === i && (
-                <div style={{ padding: '0 24px 20px', color: 'var(--ink-2)', fontSize: '15px' }}>
-                  {item.a}
-                </div>
-              )}
+            <div key={i} className="card para-question">
+              <h3>
+                <button type="button" aria-expanded={open === i} aria-controls={`answer-${i}`} onClick={() => setOpen(open === i ? -1 : i)}>
+                  {item.q}<span aria-hidden="true">{open === i ? '−' : '+'}</span>
+                </button>
+              </h3>
+              <div id={`answer-${i}`} hidden={open !== i}>{item.a}</div>
             </div>
           ))}
           </div>
@@ -402,14 +403,3 @@ function App() {
 
 const root = ReactDOM.createRoot(document.getElementById("app"));
 root.render(<App />);
-
-// Ajuste para scroll suave em âncoras
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function (e) {
-    e.preventDefault();
-    const target = document.querySelector(this.getAttribute('href'));
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
-    }
-  });
-});
