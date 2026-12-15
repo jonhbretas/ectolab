@@ -1,4 +1,4 @@
-﻿
+
 import React, { useState } from 'react';
 import ReactDOM from 'react-dom/client';
 
@@ -37,84 +37,45 @@ const FAQ_ITENS = [
 // 2. COMPONENTES VISUAIS (Interface do Usuário)
 // ============================================================
 
-import './paracirurgia.css';
-
-const scenes = [
-  [14, 'A dinâmica', 'Voluntários reunidos em círculo em torno de um acoplador'],
-  [29, 'A distância', 'Globo terrestre com conexões luminosas entre regiões'],
-  [41, 'O atendimento', 'Representação da pessoa em repouso durante a assistência']
-];
-
 function HeroParacirurgia() {
-  const [index, select] = useState(0);
-  const [motion, setMotion] = useState(() =>
-    !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData);
-  const [open, setOpen] = useState(false);
-  const dialog = React.useRef(null);
-  const stage = React.useRef(null);
-  const video = React.useRef(null);
-  const [time, , description] = scenes[index];
-
-  React.useEffect(() => {
-    const clip = video.current;
-    if (!motion || open) {
-      clip.pause();
-      return;
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        clip.play().catch(error => {
-          if (error.name !== 'AbortError') setMotion(false);
-        });
-      } else clip.pause();
-    });
-    observer.observe(clip);
-    return () => observer.disconnect();
-  }, [motion, index, open]);
-
-  function tilt(event) {
-    if (!motion || event.pointerType !== 'mouse') return;
-    const box = event.currentTarget.getBoundingClientRect();
-    stage.current.style.setProperty('--ry', ((event.clientX-box.left)/box.width-.5)*12+'deg');
-    stage.current.style.setProperty('--rx', (.5-(event.clientY-box.top)/box.height)*12+'deg');
-  }
-
   return (
-    <section className="dip" onPointerMove={tilt} onPointerLeave={() => stage.current.removeAttribute('style')}>
+    <section className="section" style={{ paddingTop: '80px' }}>
       <div className="wrap">
-        <div className="dip-body">
-          <div className="dip-copy">
-            <div className="dip-label">Assistência a distância</div>
-            <h1>Paracirurgia</h1>
-            <p>Na visão da Ectolab, a paracirurgia é uma prática de assistência energética que utiliza o ectoplasma. A equipe se reúne enquanto você permanece em repouso em casa.</p>
-            <div className="dip-actions">
-              <a className="btn btn-orange" href="https://sistema.ectolab.org/pedido-paracirurgia" target="_blank" rel="noreferrer">Solicitar paracirurgia ↗</a>
-              <button onClick={() => { setOpen(true); dialog.current.showModal(); }}>
-                <span aria-hidden="true">▶</span> Assistir ao vídeo
-              </button>
-            </div>
-          </div>
-          <div className="dip-stage" ref={stage} data-motion={motion && !open}>
-            <div className="dip-depth">
-              <video key={time} ref={video} muted playsInline loop preload="none"
-                poster={`/paracirurgia/${time}.webp`} src={`/paracirurgia/${time}.mp4`}
-                aria-label={description} onError={() => setMotion(false)} />
-              <div className="dip-orbit" aria-hidden="true"><i /></div>
+        <div className="eyebrow">
+          <span className="dot"></span>
+          CIÊNCIA & ASSISTÊNCIA &nbsp;·&nbsp; ECTOPLASMOLOGIA
+        </div>
+        <h1 className="h-display" style={{ marginTop: 24 }}>
+          O que é <br />
+          <strong style={{ color: "var(--teal)", fontWeight: 700 }}>Paracirurgia</strong>?
+        </h1>
+        <div className="grid g2 gap-48" style={{ marginTop: 28, alignItems: 'start' }}>
+          <p className="lede">
+            A paracirurgia é a intervenção energética de caráter paraterapêutico visando realizar 
+            desbloqueios psicossomáticos e reestabelecer o bem-estar e a saúde das consciências 
+            intrafísicas e extrafísicas assistidas tendo por base o <strong>ectoplasma</strong>.
+          </p>
+          <div className="col gap-16">
+            <p>
+              Aqueles que desejam estudar e aprimorar seu parapsiquismo (de modo assistencial) podem participar 
+              presencialmente da Dinâmica Interassistencial de Paracirurgia como doadores 
+              de energia e/ou acopladores das consciências extrafísicas e intrafísicas enfermas. 
+              Todos somos capazes de assistir, tendo identificado ou não algum grau de domínio parapsíquico.
+            </p>
+            <div className="tag soft" style={{ alignSelf: 'start' }}>
+              Pré-requisito: Conhecer a técnica do estado vibracional
             </div>
           </div>
         </div>
-        <div className="dip-controls" role="group" aria-label="Cenas ilustrativas">
-          {scenes.map(([id, label], i) =>
-            <button key={id} aria-pressed={index === i} onClick={() => select(i)}><b>0{i+1}</b>{label}</button>
-          )}
-          <button className="dip-toggle" aria-label={motion ? 'Pausar animação' : 'Reproduzir animação'} onClick={() => setMotion(!motion)}>{motion ? 'Ⅱ' : '▶'}</button>
+        <div className="flex gap-16" style={{ marginTop: 40, flexWrap: 'wrap' }}>
+          <a href="https://sistema.ectolab.org/pedido-paracirurgia" target="_blank" rel="noreferrer" className="btn btn-orange">
+            Solicitar Paracirurgia <span className="arrow">↗</span>
+          </a>
+          <a href="#como-participar" className="btn btn-ghost">
+            Como participar da DIP
+          </a>
         </div>
       </div>
-      <dialog ref={dialog} aria-label="Vídeo sobre paracirurgia" onClose={() => setOpen(false)}>
-        <div><a href="https://www.youtube.com/watch?v=7DmLydqoius" target="_blank" rel="noreferrer">Abrir no YouTube ↗</a>
-          <button onClick={() => dialog.current.close()}>Fechar ×</button></div>
-        {open && <iframe title="Paracirurgia" src="https://www.youtube-nocookie.com/embed/7DmLydqoius?autoplay=1" allow="autoplay; fullscreen; encrypted-media" allowFullScreen />}
-      </dialog>
     </section>
   );
 }
@@ -150,10 +111,10 @@ function EntendaSeccao() {
         <div className="grid g2 gap-48 center">
           <div>
             <div className="eyebrow"><span className="dot"></span>O PROCESSO</div>
-            <h2 className="h1" style={{ marginTop: 16 }}>Etapas do atendimento</h2>
+            <h2 className="h1" style={{ marginTop: 16 }}>Protocolo Rigoroso.</h2>
             <p className="lede" style={{ marginTop: 20 }}>
-              O atendimento é gratuito e não substitui o tratamento médico.
-              <a className="link-arrow" href="#como-participar">Como participar da DIP ↓</a>
+              Não trabalhamos com misticismo. A paracirurgia segue um protocolo técnico 
+              desenvolvido ao longo de décadas de pesquisa laboratorial e de campo.
             </p>
           </div>
           <div className="grid g2 gap-24">
@@ -261,7 +222,7 @@ function ComoParticipar() {
           <div className="card" style={{ padding: '32px', border: '1px solid var(--orange)' }}>
             <span className="specimen">MODALIDADE 02</span>
             <h3 className="h3" style={{ margin: '16px 0' }}>Doador ou Acoplador Presencial</h3>
-            <p style={{ fontSize: '14.5px', color: 'var(--ink-2)' }}>Para participar da Dinâmica Interassistencial de Paracirurgia (DIP) como voluntário presencial, é preciso conhecer a técnica do estado vibracional. Inscrição via loja. O valor custeia aluguel da sala, materiais, logística dos Epicons e financiamento de pesquisas científicas.</p>
+            <p style={{ fontSize: '14.5px', color: 'var(--ink-2)' }}>Quem deseja exercer seu parapsiquismo de forma assistencial. Inscrição via loja. O valor custeia aluguel da sala, materiais, logística dos Epicons e financiamento de pesquisas científicas.</p>
             <a href="/pages/dinamicas.html" target="_blank" className="link-arrow" style={{ color: 'var(--orange)', borderColor: 'var(--orange)', marginTop: 'auto', alignSelf: 'flex-start' }}>Verificar Localidades →</a>
           </div>
 
@@ -289,7 +250,7 @@ function FormularioSolicitacao() {
   return (
     <section className="section" id="solicitar">
       <div className="wrap">
-        <div className="glass-teal dip-portal" style={{ padding: 'clamp(18px, 5vw, 64px)', borderRadius: 'var(--r-lg)' }}>
+        <div className="glass-teal" style={{ padding: '64px', borderRadius: 'var(--r-lg)' }}>
           <div className="grid g2 gap-48">
             <div>
               <div className="eyebrow" style={{ color: 'var(--orange)' }}>
@@ -314,7 +275,7 @@ function FormularioSolicitacao() {
               <p className="lede" style={{ marginBottom: 24 }}>
                 Os agendamentos são realizados através de nossa plataforma externa dedicada.
               </p>
-              <a href="https://sistema.ectolab.org/pedido-paracirurgia" target="_blank" rel="noreferrer" className="btn btn-orange" style={{ width: '100%', justifyContent: 'center', flexWrap: 'wrap' }}>
+              <a href="https://sistema.ectolab.org/pedido-paracirurgia" target="_blank" rel="noreferrer" className="btn btn-orange" style={{ width: '100%', justifyContent: 'center' }}>
                 Acessar Portal do Assistido <span className="arrow">↗</span>
               </a>
             </div>
@@ -395,6 +356,24 @@ function App() {
   return (
     <>
       <HeroParacirurgia />
+      <div className="marquee">
+        <div className="marquee__track">
+          <span>
+            <span>Assistência Multidimensional</span> <span className="sep">◆</span>
+            <span>Ectoplasmologia Aplicada</span> <span className="sep">◆</span>
+            <span>Bioenergologia</span> <span className="sep">◆</span>
+            <span>Cosmoética</span> <span className="sep">◆</span>
+            <span>Paraterapêutica</span> <span className="sep">◆</span>
+          </span>
+          <span>
+            <span>Assistência Multidimensional</span> <span className="sep">◆</span>
+            <span>Ectoplasmologia Aplicada</span> <span className="sep">◆</span>
+            <span>Bioenergologia</span> <span className="sep">◆</span>
+            <span>Cosmoética</span> <span className="sep">◆</span>
+            <span>Paraterapêutica</span> <span className="sep">◆</span>
+          </span>
+        </div>
+      </div>
       <EntendaSeccao />
       <CitacaoVerbete />
       <ComoFunciona />
@@ -411,7 +390,7 @@ function App() {
           <p className="lede" style={{ margin: '20px 0 32px' }}>
             Conheça os cursos e laboratórios para quem deseja atuar como voluntário.
           </p>
-          <div className="flex center gap-16" style={{ justifyContent: 'center', flexWrap: 'wrap' }}>
+          <div className="flex center gap-16" style={{ justifyContent: 'center' }}>
             <a href="trilha.html" className="btn btn-primary">Começar pela Trilha</a>
             <a href="cursos.html" className="btn btn-ghost">Ver Cursos</a>
           </div>
