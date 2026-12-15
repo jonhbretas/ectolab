@@ -49,7 +49,7 @@ export function slugify(value) {
 export const EVENT_GROUPS = {
   card: ['description', 'location', 'time', 'vacancies', 'tag', 'category', 'categoryCustom'],
   inscricao: ['price', 'free', 'page', 'href', 'buttonLabel', 'modalidades'],
-  destaque: ['featured', 'featuredStyle', 'featuredDate', 'featuredCategory', 'pinHome', 'homeOrdem'],
+  destaque: ['featured', 'featuredStyle', 'featuredDate', 'featuredUntil', 'featuredCategory', 'pinHome', 'homeOrdem'],
 };
 const GROUP_OF = new Map(Object.entries(EVENT_GROUPS).flatMap(([group, keys]) => keys.map((key) => [key, group])));
 
@@ -192,6 +192,7 @@ export function formatRowDate(event) {
 export function normalizeStatus(value) {
   const status = String(value || '').trim().toLowerCase();
   if (!status) return 'Em breve';
+  if (status === 'data a confirmar') return 'Data a confirmar';
   if (status.includes('realizado')) return 'Realizado';
   if (
     status.includes('vagas preenchidas') || status.includes('vaga preenchida') ||

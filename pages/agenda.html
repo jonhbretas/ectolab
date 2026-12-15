@@ -36,7 +36,7 @@
         <path d="M0 233 C320 245 380 -135 880 124" stroke="url(#thread)" fill="none"/>
         <g fill="var(--orange)"><circle cx="337" cy="99" r="4"/><circle cx="741" cy="65" r="3"/></g>
       </svg>
-      <div class="wrap">
+      <div class="wrap schedule-heading">
         <div>
           <nav aria-label="Caminho da página"><a href="/index.html">Ectolab</a><a href="/pages/atividades.html">Atividades</a><span>Agenda</span></nav>
           <h1>Agenda de <em>atividades</em><span>.</span></h1>
@@ -46,6 +46,23 @@
           Baixar agenda
         </button>
       </div>
+      <section class="wrap destaques" aria-labelledby="featuredTitle">
+        <h2 id="featuredTitle" class="eyebrow"><span class="dot"></span>Em destaque</h2>
+        <div class="feat-grid">
+          <!-- CMS AGENDA FEATURED START -->
+          <button type="button" class="feat highlight" data-slug="2027-08-13-chamada-de-trabalhos-vi-encontro-de-enciclopedistas-da-conscienciologia" data-enddate="2027-01-31">
+            <span class="feat__date">Até 31 JAN 2027</span>
+            <span class="feat__title">Chamada de Trabalhos · VI Encontro de Enciclopedistas</span>
+            <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </button>
+          <button type="button" class="feat" data-slug="2027-03-19-parambulatorial" data-enddate="2027-03-21">
+            <span class="feat__date">19–21 MAR 2027</span>
+            <span class="feat__title">IECTO - Imersão em Ectoplasmia · Parambulatorial</span>
+            <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </button>
+<!-- CMS AGENDA FEATURED END -->
+        </div>
+      </section>
     </header>
     <dialog id="exportDialog" aria-labelledby="exportTitle">
       <form method="dialog"><button aria-label="Fechar">×</button></form>
@@ -97,6 +114,9 @@
               <!-- CMS AGENDA CATEGORIES END -->
             </select>
           </label>
+          <label id="cityRow" hidden>Localidade
+            <select id="city" aria-label="Localidade"><option value="">Todas as localidades</option></select>
+          </label>
           <label class="free-only"><input id="freeOnly" type="checkbox"> Só gratuitas</label>
         </div>
         <div class="selection">
@@ -106,15 +126,107 @@
       </aside>
       <a id="backFilters" href="#controls" hidden>↑ Filtros</a>
       <div id="agenda">
-        <p id="dipNote" hidden>Em Foz do Iguaçu, a DIP acontece às sextas-feiras. <a href="/pages/dinamicas.html" class="link-arrow">Ver todas as localidades →</a></p>
+        <p id="dipNote" hidden>Consulte as informações de cada DIP em <a href="/pages/dinamicas.html" class="link-arrow">Localidades →</a></p>
 
         <!-- CMS AGENDA EVENTS START -->
+        <!-- ============ JANEIRO 2027 ============ -->
+        <div class="month-block" data-year="2027" data-month="jan" id="m27-jan">
+          <div class="month-head">
+            <h2>Janeiro</h2><span class="yr">2027</span>
+            <span class="mcount"><b>0</b> atividades</span>
+          </div>
+          <a class="agenda-row" data-cat="dinamica" data-month="jan" data-slug="2027-01-15-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>jan</b><strong>15</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="jan" data-slug="2027-01-15-dip-dinamica-interassistencial-de-paracirurgia-sao-paulo" href="/pages/dinamica.html?loc=sp">
+            <div class="agenda-row__date"><b>jan</b><strong>15</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · São Paulo</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> São Paulo - SP</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="jan" data-slug="2027-01-22-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>jan</b><strong>22</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="jan" data-slug="2027-01-29-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>jan</b><strong>29</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+        </div>
+
         <!-- ============ FEVEREIRO 2027 ============ -->
         <div class="month-block" data-year="2027" data-month="fev" id="m27-fev">
           <div class="month-head">
             <h2>Fevereiro</h2><span class="yr">2027</span>
             <span class="mcount"><b>0</b> atividades</span>
           </div>
+          <a class="agenda-row" data-cat="dinamica" data-month="fev" data-slug="2027-02-12-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>fev</b><strong>12</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="fev" data-slug="2027-02-12-dip-dinamica-interassistencial-de-paracirurgia-sao-paulo" href="/pages/dinamica.html?loc=sp">
+            <div class="agenda-row__date"><b>fev</b><strong>12</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · São Paulo</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> São Paulo - SP</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
           <a class="agenda-row" data-cat="programa" data-month="fev" data-slug="2027-02-12-programa-de-estimulacao-parapsiquica-ectoplasmica" href="/pages/curso-proep.html">
             <div class="agenda-row__date"><b>fev</b><strong>12–14</strong><span>SEX–DOM</span></div>
             <div class="agenda-row__body">
@@ -127,6 +239,76 @@
               <span><svg aria-hidden="true"><use href="#time"/></svg> Sexta, sábado e domingo</span>
             </div>
             <div class="agenda-row__status"><span class="price">R$ 1.000</span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="fev" data-slug="2027-02-13-dip-dinamica-interassistencial-de-paracirurgia-frankfurt" href="/pages/dinamica.html?loc=alemanha">
+            <div class="agenda-row__date"><b>fev</b><strong>13</strong><span>SÁB</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Frankfurt</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Frankfurt - Alemanha</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="fev" data-slug="2027-02-19-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>fev</b><strong>19</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="fev" data-slug="2027-02-26-dip-dinamica-interassistencial-de-paracirurgia-curitiba" href="/pages/dinamica.html?loc=curitiba">
+            <div class="agenda-row__date"><b>fev</b><strong>26</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Curitiba</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Curitiba - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="fev" data-slug="2027-02-26-dip-dinamica-interassistencial-de-paracirurgia-florianopolis" href="/pages/dinamica.html?loc=floripa">
+            <div class="agenda-row__date"><b>fev</b><strong>26</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Florianópolis</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Florianópolis - SC</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="fev" data-slug="2027-02-26-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>fev</b><strong>26</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
             <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
         </div>
@@ -151,15 +333,113 @@
             <div class="agenda-row__status"><span class="price free">Gratuito</span></div>
             <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
-          <a class="agenda-row" data-cat="dinamica" data-month="mar" data-slug="2027-03-05-dip-dinamica-interassistencial-de-paracirurgia" href="/pages/dinamica.html?loc=poa">
+          <a class="agenda-row" data-cat="dinamica" data-month="mar" data-slug="2027-03-05-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
             <div class="agenda-row__date"><b>mar</b><strong>05</strong><span>SEX</span></div>
             <div class="agenda-row__body">
               <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
-              <h3>DIP · Dinâmica Interassistencial de Paracirurgia</h3>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="mar" data-slug="2027-03-05-dip-dinamica-interassistencial-de-paracirurgia-porto-alegre" href="/pages/dinamica.html?loc=poa">
+            <div class="agenda-row__date"><b>mar</b><strong>05</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Porto Alegre</h3>
               <p></p>
             </div>
             <div class="agenda-row__meta">
               <span><svg aria-hidden="true"><use href="#pin"/></svg> Porto Alegre - RS</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="mar" data-slug="2027-03-05-dip-dinamica-interassistencial-de-paracirurgia-rio-de-janeiro" href="/pages/dinamica.html?loc=rj">
+            <div class="agenda-row__date"><b>mar</b><strong>05</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Rio de Janeiro</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Rio de Janeiro - RJ</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="mar" data-slug="2027-03-05-dip-dinamica-interassistencial-de-paracirurgia-sao-paulo" href="/pages/dinamica.html?loc=sp">
+            <div class="agenda-row__date"><b>mar</b><strong>05</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · São Paulo</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> São Paulo - SP</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="mar" data-slug="2027-03-06-dip-dinamica-interassistencial-de-paracirurgia-porto" href="/pages/dinamica.html?loc=portugal">
+            <div class="agenda-row__date"><b>mar</b><strong>06</strong><span>SÁB</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Porto</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Porto - Portugal</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="mar" data-slug="2027-03-12-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>mar</b><strong>12</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="mar" data-slug="2027-03-19-dip-dinamica-interassistencial-de-paracirurgia-florianopolis" href="/pages/dinamica.html?loc=floripa">
+            <div class="agenda-row__date"><b>mar</b><strong>19</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Florianópolis</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Florianópolis - SC</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="mar" data-slug="2027-03-19-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>mar</b><strong>19</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
               <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
             </div>
             <div class="agenda-row__status"><span class="price"></span></div>
@@ -201,11 +481,95 @@
             <div class="agenda-row__status"><span class="price free">Gratuito</span></div>
             <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
-          <a class="agenda-row" data-cat="dinamica" data-month="abr" data-slug="2027-04-16-dip-dinamica-interassistencial-de-paracirurgia" href="/pages/dinamica.html?loc=poa">
+          <a class="agenda-row" data-cat="dinamica" data-month="abr" data-slug="2027-04-02-dip-dinamica-interassistencial-de-paracirurgia-curitiba" href="/pages/dinamica.html?loc=curitiba">
+            <div class="agenda-row__date"><b>abr</b><strong>02</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Curitiba</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Curitiba - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="abr" data-slug="2027-04-02-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>abr</b><strong>02</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="abr" data-slug="2027-04-02-dip-dinamica-interassistencial-de-paracirurgia-rio-de-janeiro" href="/pages/dinamica.html?loc=rj">
+            <div class="agenda-row__date"><b>abr</b><strong>02</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Rio de Janeiro</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Rio de Janeiro - RJ</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="abr" data-slug="2027-04-09-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>abr</b><strong>09</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="abr" data-slug="2027-04-09-dip-dinamica-interassistencial-de-paracirurgia-sao-paulo" href="/pages/dinamica.html?loc=sp">
+            <div class="agenda-row__date"><b>abr</b><strong>09</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · São Paulo</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> São Paulo - SP</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="abr" data-slug="2027-04-16-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
             <div class="agenda-row__date"><b>abr</b><strong>16</strong><span>SEX</span></div>
             <div class="agenda-row__body">
               <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
-              <h3>DIP · Dinâmica Interassistencial de Paracirurgia</h3>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="abr" data-slug="2027-04-16-dip-dinamica-interassistencial-de-paracirurgia-porto-alegre" href="/pages/dinamica.html?loc=poa">
+            <div class="agenda-row__date"><b>abr</b><strong>16</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Porto Alegre</h3>
               <p></p>
             </div>
             <div class="agenda-row__meta">
@@ -243,6 +607,62 @@
             <div class="agenda-row__status"><span class="price"></span></div>
             <span class="agenda-row__arr">Ver cursos <svg aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="abr" data-slug="2027-04-23-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>abr</b><strong>23</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="abr" data-slug="2027-04-30-dip-dinamica-interassistencial-de-paracirurgia-curitiba" href="/pages/dinamica.html?loc=curitiba">
+            <div class="agenda-row__date"><b>abr</b><strong>30</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state pending">Data a confirmar</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Curitiba</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Curitiba - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="abr" data-slug="2027-04-30-dip-dinamica-interassistencial-de-paracirurgia-florianopolis" href="/pages/dinamica.html?loc=floripa">
+            <div class="agenda-row__date"><b>abr</b><strong>30</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state pending">Data a confirmar</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Florianópolis</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Florianópolis - SC</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="abr" data-slug="2027-04-30-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>abr</b><strong>30</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state pending">Data a confirmar</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
         </div>
 
         <!-- ============ MAIO 2027 ============ -->
@@ -265,15 +685,71 @@
             <div class="agenda-row__status"><span class="price free">Gratuito</span></div>
             <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
-          <a class="agenda-row" data-cat="dinamica" data-month="mai" data-slug="2027-05-14-dip-dinamica-interassistencial-de-paracirurgia" href="/pages/dinamica.html?loc=poa">
+          <a class="agenda-row" data-cat="dinamica" data-month="mai" data-slug="2027-05-07-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>mai</b><strong>07</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="mai" data-slug="2027-05-07-dip-dinamica-interassistencial-de-paracirurgia-sao-paulo" href="/pages/dinamica.html?loc=sp">
+            <div class="agenda-row__date"><b>mai</b><strong>07</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · São Paulo</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> São Paulo - SP</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="mai" data-slug="2027-05-14-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
             <div class="agenda-row__date"><b>mai</b><strong>14</strong><span>SEX</span></div>
             <div class="agenda-row__body">
               <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
-              <h3>DIP · Dinâmica Interassistencial de Paracirurgia</h3>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="mai" data-slug="2027-05-14-dip-dinamica-interassistencial-de-paracirurgia-porto-alegre" href="/pages/dinamica.html?loc=poa">
+            <div class="agenda-row__date"><b>mai</b><strong>14</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Porto Alegre</h3>
               <p></p>
             </div>
             <div class="agenda-row__meta">
               <span><svg aria-hidden="true"><use href="#pin"/></svg> Porto Alegre - RS</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="mai" data-slug="2027-05-14-dip-dinamica-interassistencial-de-paracirurgia-rio-de-janeiro" href="/pages/dinamica.html?loc=rj">
+            <div class="agenda-row__date"><b>mai</b><strong>14</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Rio de Janeiro</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Rio de Janeiro - RJ</span>
               <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
             </div>
             <div class="agenda-row__status"><span class="price"></span></div>
@@ -291,6 +767,62 @@
               <span><svg aria-hidden="true"><use href="#time"/></svg> Sexta, sábado e domingo</span>
             </div>
             <div class="agenda-row__status"><span class="price">R$ 1.000</span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="mai" data-slug="2027-05-21-dip-dinamica-interassistencial-de-paracirurgia-curitiba" href="/pages/dinamica.html?loc=curitiba">
+            <div class="agenda-row__date"><b>mai</b><strong>21</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Curitiba</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Curitiba - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="mai" data-slug="2027-05-21-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>mai</b><strong>21</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="mai" data-slug="2027-05-28-dip-dinamica-interassistencial-de-paracirurgia-florianopolis" href="/pages/dinamica.html?loc=floripa">
+            <div class="agenda-row__date"><b>mai</b><strong>28</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state pending">Data a confirmar</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Florianópolis</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Florianópolis - SC</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="mai" data-slug="2027-05-28-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>mai</b><strong>28</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state pending">Data a confirmar</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
             <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
         </div>
@@ -315,6 +847,48 @@
             <div class="agenda-row__status"><span class="price free">Gratuito</span></div>
             <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="jun" data-slug="2027-06-04-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>jun</b><strong>04</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="jun" data-slug="2027-06-11-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>jun</b><strong>11</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="jun" data-slug="2027-06-11-dip-dinamica-interassistencial-de-paracirurgia-sao-paulo" href="/pages/dinamica.html?loc=sp">
+            <div class="agenda-row__date"><b>jun</b><strong>11</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · São Paulo</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> São Paulo - SP</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
           <a class="agenda-row" data-cat="programa" data-month="jun" data-slug="2027-06-11-programa-de-estimulacao-parapsiquica-ectoplasmica" href="/pages/curso-proep.html">
             <div class="agenda-row__date"><b>jun</b><strong>11–13</strong><span>SEX–DOM</span></div>
             <div class="agenda-row__body">
@@ -329,15 +903,113 @@
             <div class="agenda-row__status"><span class="price">R$ 1.000</span></div>
             <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
-          <a class="agenda-row" data-cat="dinamica" data-month="jun" data-slug="2027-06-18-dip-dinamica-interassistencial-de-paracirurgia" href="/pages/dinamica.html?loc=poa">
+          <a class="agenda-row" data-cat="dinamica" data-month="jun" data-slug="2027-06-18-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
             <div class="agenda-row__date"><b>jun</b><strong>18</strong><span>SEX</span></div>
             <div class="agenda-row__body">
               <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
-              <h3>DIP · Dinâmica Interassistencial de Paracirurgia</h3>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="jun" data-slug="2027-06-18-dip-dinamica-interassistencial-de-paracirurgia-porto-alegre" href="/pages/dinamica.html?loc=poa">
+            <div class="agenda-row__date"><b>jun</b><strong>18</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Porto Alegre</h3>
               <p></p>
             </div>
             <div class="agenda-row__meta">
               <span><svg aria-hidden="true"><use href="#pin"/></svg> Porto Alegre - RS</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="jun" data-slug="2027-06-25-dip-dinamica-interassistencial-de-paracirurgia-curitiba" href="/pages/dinamica.html?loc=curitiba">
+            <div class="agenda-row__date"><b>jun</b><strong>25</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state pending">Data a confirmar</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Curitiba</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Curitiba - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="jun" data-slug="2027-06-25-dip-dinamica-interassistencial-de-paracirurgia-florianopolis" href="/pages/dinamica.html?loc=floripa">
+            <div class="agenda-row__date"><b>jun</b><strong>25</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state pending">Data a confirmar</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Florianópolis</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Florianópolis - SC</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="jun" data-slug="2027-06-25-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>jun</b><strong>25</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state pending">Data a confirmar</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="jun" data-slug="2027-06-25-dip-dinamica-interassistencial-de-paracirurgia-ilha-do-pico" href="/pages/dinamica.html?loc=portugal">
+            <div class="agenda-row__date"><b>jun</b><strong>25</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state pending">Data a confirmar</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Ilha do Pico</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Ilha do Pico - Portugal</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="jun" data-slug="2027-06-25-dip-dinamica-interassistencial-de-paracirurgia-rio-de-janeiro" href="/pages/dinamica.html?loc=rj">
+            <div class="agenda-row__date"><b>jun</b><strong>25</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state pending">Data a confirmar</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Rio de Janeiro</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Rio de Janeiro - RJ</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="jun" data-slug="2027-06-25-dip-dinamica-interassistencial-de-paracirurgia-sao-paulo" href="/pages/dinamica.html?loc=sp">
+            <div class="agenda-row__date"><b>jun</b><strong>25</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state pending">Data a confirmar</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · São Paulo</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> São Paulo - SP</span>
               <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
             </div>
             <div class="agenda-row__status"><span class="price"></span></div>
@@ -365,6 +1037,62 @@
             <div class="agenda-row__status"><span class="price free">Gratuito</span></div>
             <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="jul" data-slug="2027-07-02-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>jul</b><strong>02</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="jul" data-slug="2027-07-02-dip-dinamica-interassistencial-de-paracirurgia-sao-paulo" href="/pages/dinamica.html?loc=sp">
+            <div class="agenda-row__date"><b>jul</b><strong>02</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · São Paulo</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> São Paulo - SP</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="jul" data-slug="2027-07-09-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>jul</b><strong>09</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="jul" data-slug="2027-07-09-dip-dinamica-interassistencial-de-paracirurgia-rio-de-janeiro" href="/pages/dinamica.html?loc=rj">
+            <div class="agenda-row__date"><b>jul</b><strong>09</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Rio de Janeiro</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Rio de Janeiro - RJ</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
           <a class="agenda-row" data-cat="programa" data-month="jul" data-slug="2027-07-09-programa-de-estimulacao-parapsiquica-ectoplasmica" href="/pages/curso-proep.html">
             <div class="agenda-row__date"><b>jul</b><strong>09–11</strong><span>SEX–DOM</span></div>
             <div class="agenda-row__body">
@@ -379,11 +1107,25 @@
             <div class="agenda-row__status"><span class="price">R$ 1.000</span></div>
             <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
-          <a class="agenda-row" data-cat="dinamica" data-month="jul" data-slug="2027-07-16-dip-dinamica-interassistencial-de-paracirurgia" href="/pages/dinamica.html?loc=poa">
+          <a class="agenda-row" data-cat="dinamica" data-month="jul" data-slug="2027-07-16-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
             <div class="agenda-row__date"><b>jul</b><strong>16</strong><span>SEX</span></div>
             <div class="agenda-row__body">
               <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
-              <h3>DIP · Dinâmica Interassistencial de Paracirurgia</h3>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="jul" data-slug="2027-07-16-dip-dinamica-interassistencial-de-paracirurgia-porto-alegre" href="/pages/dinamica.html?loc=poa">
+            <div class="agenda-row__date"><b>jul</b><strong>16</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Porto Alegre</h3>
               <p></p>
             </div>
             <div class="agenda-row__meta">
@@ -407,6 +1149,20 @@
             <div class="agenda-row__status"><span class="price"></span></div>
             <span class="agenda-row__arr">Ver atividades <svg aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="jul" data-slug="2027-07-23-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>jul</b><strong>23</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
           <a class="agenda-row" data-cat="curso-online" data-month="jul" data-slug="2027-07-25-auto-organizacao-bioenergetica" href="/pages/cursos.html">
             <div class="agenda-row__date"><b>jul</b><strong>25</strong><span>DOM</span></div>
             <div class="agenda-row__body">
@@ -420,6 +1176,48 @@
             </div>
             <div class="agenda-row__status"><span class="price"></span></div>
             <span class="agenda-row__arr">Ver cursos <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="jul" data-slug="2027-07-30-dip-dinamica-interassistencial-de-paracirurgia-curitiba" href="/pages/dinamica.html?loc=curitiba">
+            <div class="agenda-row__date"><b>jul</b><strong>30</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Curitiba</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Curitiba - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="jul" data-slug="2027-07-30-dip-dinamica-interassistencial-de-paracirurgia-florianopolis" href="/pages/dinamica.html?loc=floripa">
+            <div class="agenda-row__date"><b>jul</b><strong>30</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Florianópolis</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Florianópolis - SC</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="jul" data-slug="2027-07-30-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>jul</b><strong>30</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
         </div>
 
@@ -443,6 +1241,34 @@
             <div class="agenda-row__status"><span class="price free">Gratuito</span></div>
             <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="ago" data-slug="2027-08-06-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>ago</b><strong>06</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="ago" data-slug="2027-08-06-dip-dinamica-interassistencial-de-paracirurgia-rio-de-janeiro" href="/pages/dinamica.html?loc=rj">
+            <div class="agenda-row__date"><b>ago</b><strong>06</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Rio de Janeiro</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Rio de Janeiro - RJ</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
           <a class="agenda-row" data-cat="artigo" data-month="ago" data-slug="2027-08-13-chamada-de-trabalhos-vi-encontro-de-enciclopedistas-da-conscienciologia" href="https://encyclossapiens.org/atividades/encontro-de-enciclopedistas/">
             <div class="agenda-row__date"><b>ago</b><strong>13–15</strong><span>SEX–DOM</span></div>
             <div class="agenda-row__body">
@@ -456,6 +1282,34 @@
             </div>
             <div class="agenda-row__status"><span class="price free">Gratuito</span></div>
             <span class="agenda-row__arr">Ver template e submeter <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="ago" data-slug="2027-08-13-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>ago</b><strong>13</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="ago" data-slug="2027-08-13-dip-dinamica-interassistencial-de-paracirurgia-sao-paulo" href="/pages/dinamica.html?loc=sp">
+            <div class="agenda-row__date"><b>ago</b><strong>13</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · São Paulo</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> São Paulo - SP</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
           <a class="agenda-row" data-cat="encontro" data-month="ago" data-slug="2027-08-13-vi-encontro-de-enciclopedistas-da-conscienciologia" href="https://encyclossapiens.org/atividades/encontro-de-enciclopedistas/">
             <div class="agenda-row__date"><b>ago</b><strong>13–15</strong><span>SEX–DOM</span></div>
@@ -471,15 +1325,71 @@
             <div class="agenda-row__status"><span class="price"></span></div>
             <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
-          <a class="agenda-row" data-cat="dinamica" data-month="ago" data-slug="2027-08-20-dip-dinamica-interassistencial-de-paracirurgia" href="/pages/dinamica.html?loc=poa">
+          <a class="agenda-row" data-cat="dinamica" data-month="ago" data-slug="2027-08-20-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
             <div class="agenda-row__date"><b>ago</b><strong>20</strong><span>SEX</span></div>
             <div class="agenda-row__body">
               <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
-              <h3>DIP · Dinâmica Interassistencial de Paracirurgia</h3>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="ago" data-slug="2027-08-20-dip-dinamica-interassistencial-de-paracirurgia-porto-alegre" href="/pages/dinamica.html?loc=poa">
+            <div class="agenda-row__date"><b>ago</b><strong>20</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Porto Alegre</h3>
               <p></p>
             </div>
             <div class="agenda-row__meta">
               <span><svg aria-hidden="true"><use href="#pin"/></svg> Porto Alegre - RS</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="ago" data-slug="2027-08-27-dip-dinamica-interassistencial-de-paracirurgia-curitiba" href="/pages/dinamica.html?loc=curitiba">
+            <div class="agenda-row__date"><b>ago</b><strong>27</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Curitiba</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Curitiba - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="ago" data-slug="2027-08-27-dip-dinamica-interassistencial-de-paracirurgia-florianopolis" href="/pages/dinamica.html?loc=floripa">
+            <div class="agenda-row__date"><b>ago</b><strong>27</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Florianópolis</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Florianópolis - SC</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="ago" data-slug="2027-08-27-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>ago</b><strong>27</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
               <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
             </div>
             <div class="agenda-row__status"><span class="price"></span></div>
@@ -507,11 +1417,81 @@
             <div class="agenda-row__status"><span class="price free">Gratuito</span></div>
             <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
-          <a class="agenda-row" data-cat="dinamica" data-month="set" data-slug="2027-09-17-dip-dinamica-interassistencial-de-paracirurgia" href="/pages/dinamica.html?loc=poa">
+          <a class="agenda-row" data-cat="dinamica" data-month="set" data-slug="2027-09-03-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>set</b><strong>03</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="set" data-slug="2027-09-10-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>set</b><strong>10</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="set" data-slug="2027-09-10-dip-dinamica-interassistencial-de-paracirurgia-rio-de-janeiro" href="/pages/dinamica.html?loc=rj">
+            <div class="agenda-row__date"><b>set</b><strong>10</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Rio de Janeiro</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Rio de Janeiro - RJ</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="set" data-slug="2027-09-10-dip-dinamica-interassistencial-de-paracirurgia-sao-paulo" href="/pages/dinamica.html?loc=sp">
+            <div class="agenda-row__date"><b>set</b><strong>10</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · São Paulo</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> São Paulo - SP</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="set" data-slug="2027-09-17-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
             <div class="agenda-row__date"><b>set</b><strong>17</strong><span>SEX</span></div>
             <div class="agenda-row__body">
               <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
-              <h3>DIP · Dinâmica Interassistencial de Paracirurgia</h3>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="set" data-slug="2027-09-17-dip-dinamica-interassistencial-de-paracirurgia-porto-alegre" href="/pages/dinamica.html?loc=poa">
+            <div class="agenda-row__date"><b>set</b><strong>17</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Porto Alegre</h3>
               <p></p>
             </div>
             <div class="agenda-row__meta">
@@ -535,6 +1515,48 @@
             <div class="agenda-row__status"><span class="price"></span></div>
             <span class="agenda-row__arr">Ver atividades <svg aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="set" data-slug="2027-09-24-dip-dinamica-interassistencial-de-paracirurgia-curitiba" href="/pages/dinamica.html?loc=curitiba">
+            <div class="agenda-row__date"><b>set</b><strong>24</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Curitiba</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Curitiba - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="set" data-slug="2027-09-24-dip-dinamica-interassistencial-de-paracirurgia-florianopolis" href="/pages/dinamica.html?loc=floripa">
+            <div class="agenda-row__date"><b>set</b><strong>24</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Florianópolis</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Florianópolis - SC</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="set" data-slug="2027-09-24-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>set</b><strong>24</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
           <a class="agenda-row" data-cat="programa" data-month="set" data-slug="2027-09-24-programa-de-estimulacao-parapsiquica-ectoplasmica" href="/pages/curso-proep.html">
             <div class="agenda-row__date"><b>set</b><strong>24–26</strong><span>SEX–DOM</span></div>
             <div class="agenda-row__body">
@@ -557,6 +1579,34 @@
             <h2>Outubro</h2><span class="yr">2027</span>
             <span class="mcount"><b>0</b> atividades</span>
           </div>
+          <a class="agenda-row" data-cat="dinamica" data-month="out" data-slug="2027-10-01-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>out</b><strong>01</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="out" data-slug="2027-10-01-dip-dinamica-interassistencial-de-paracirurgia-rio-de-janeiro" href="/pages/dinamica.html?loc=rj">
+            <div class="agenda-row__date"><b>out</b><strong>01</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Rio de Janeiro</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Rio de Janeiro - RJ</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
           <a class="agenda-row" data-cat="oficina" data-month="out" data-slug="2027-10-07-oficina-de-ectoplasmologia" href="/pages/oficina-ectoplasmologia.html">
             <div class="agenda-row__date"><b>out</b><strong>07</strong><span>QUI</span></div>
             <div class="agenda-row__body">
@@ -569,6 +1619,48 @@
               <span><svg aria-hidden="true"><use href="#time"/></svg> 19h30 às 21h30</span>
             </div>
             <div class="agenda-row__status"><span class="price free">Gratuito</span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="out" data-slug="2027-10-08-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>out</b><strong>08</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="out" data-slug="2027-10-08-dip-dinamica-interassistencial-de-paracirurgia-sao-paulo" href="/pages/dinamica.html?loc=sp">
+            <div class="agenda-row__date"><b>out</b><strong>08</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · São Paulo</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> São Paulo - SP</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="out" data-slug="2027-10-15-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>out</b><strong>15</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
             <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
           <a class="agenda-row" data-cat="programa" data-month="out" data-slug="2027-10-15-programa-de-estimulacao-parapsiquica-ectoplasmica" href="/pages/curso-proep.html">
@@ -585,11 +1677,67 @@
             <div class="agenda-row__status"><span class="price">R$ 1.000</span></div>
             <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
-          <a class="agenda-row" data-cat="dinamica" data-month="out" data-slug="2027-10-29-dip-dinamica-interassistencial-de-paracirurgia" href="/pages/dinamica.html?loc=poa">
+          <a class="agenda-row" data-cat="dinamica" data-month="out" data-slug="2027-10-22-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>out</b><strong>22</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="out" data-slug="2027-10-29-dip-dinamica-interassistencial-de-paracirurgia-curitiba" href="/pages/dinamica.html?loc=curitiba">
             <div class="agenda-row__date"><b>out</b><strong>29</strong><span>SEX</span></div>
             <div class="agenda-row__body">
               <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
-              <h3>DIP · Dinâmica Interassistencial de Paracirurgia</h3>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Curitiba</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Curitiba - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="out" data-slug="2027-10-29-dip-dinamica-interassistencial-de-paracirurgia-florianopolis" href="/pages/dinamica.html?loc=floripa">
+            <div class="agenda-row__date"><b>out</b><strong>29</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Florianópolis</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Florianópolis - SC</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="out" data-slug="2027-10-29-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>out</b><strong>29</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="out" data-slug="2027-10-29-dip-dinamica-interassistencial-de-paracirurgia-porto-alegre" href="/pages/dinamica.html?loc=poa">
+            <div class="agenda-row__date"><b>out</b><strong>29</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Porto Alegre</h3>
               <p></p>
             </div>
             <div class="agenda-row__meta">
@@ -621,6 +1769,34 @@
             <div class="agenda-row__status"><span class="price free">Gratuito</span></div>
             <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="nov" data-slug="2027-11-05-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>nov</b><strong>05</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="nov" data-slug="2027-11-05-dip-dinamica-interassistencial-de-paracirurgia-rio-de-janeiro" href="/pages/dinamica.html?loc=rj">
+            <div class="agenda-row__date"><b>nov</b><strong>05</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Rio de Janeiro</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Rio de Janeiro - RJ</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
           <a class="agenda-row" data-cat="curso-campo" data-month="nov" data-slug="2027-11-06-curso-de-campo-em-parceria-com-iipc" href="/pages/atividades.html">
             <div class="agenda-row__date"><b>nov</b><strong>06–07</strong><span>SÁB–DOM</span></div>
             <div class="agenda-row__body">
@@ -634,6 +1810,34 @@
             </div>
             <div class="agenda-row__status"><span class="price"></span></div>
             <span class="agenda-row__arr">Ver atividades <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="nov" data-slug="2027-11-12-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>nov</b><strong>12</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="nov" data-slug="2027-11-12-dip-dinamica-interassistencial-de-paracirurgia-sao-paulo" href="/pages/dinamica.html?loc=sp">
+            <div class="agenda-row__date"><b>nov</b><strong>12</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · São Paulo</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> São Paulo - SP</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
           <a class="agenda-row" data-cat="programa" data-month="nov" data-slug="2027-11-12-programa-de-estimulacao-parapsiquica-ectoplasmica" href="/pages/curso-proep.html">
             <div class="agenda-row__date"><b>nov</b><strong>12–14</strong><span>SEX–DOM</span></div>
@@ -649,15 +1853,71 @@
             <div class="agenda-row__status"><span class="price">R$ 1.000</span></div>
             <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
-          <a class="agenda-row" data-cat="dinamica" data-month="nov" data-slug="2027-11-19-dip-dinamica-interassistencial-de-paracirurgia" href="/pages/dinamica.html?loc=poa">
+          <a class="agenda-row" data-cat="dinamica" data-month="nov" data-slug="2027-11-19-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
             <div class="agenda-row__date"><b>nov</b><strong>19</strong><span>SEX</span></div>
             <div class="agenda-row__body">
               <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
-              <h3>DIP · Dinâmica Interassistencial de Paracirurgia</h3>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="nov" data-slug="2027-11-19-dip-dinamica-interassistencial-de-paracirurgia-porto-alegre" href="/pages/dinamica.html?loc=poa">
+            <div class="agenda-row__date"><b>nov</b><strong>19</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Porto Alegre</h3>
               <p></p>
             </div>
             <div class="agenda-row__meta">
               <span><svg aria-hidden="true"><use href="#pin"/></svg> Porto Alegre - RS</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="nov" data-slug="2027-11-26-dip-dinamica-interassistencial-de-paracirurgia-curitiba" href="/pages/dinamica.html?loc=curitiba">
+            <div class="agenda-row__date"><b>nov</b><strong>26</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Curitiba</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Curitiba - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="nov" data-slug="2027-11-26-dip-dinamica-interassistencial-de-paracirurgia-florianopolis" href="/pages/dinamica.html?loc=floripa">
+            <div class="agenda-row__date"><b>nov</b><strong>26</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Florianópolis</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Florianópolis - SC</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="nov" data-slug="2027-11-26-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>nov</b><strong>26</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
               <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
             </div>
             <div class="agenda-row__status"><span class="price"></span></div>
@@ -685,15 +1945,85 @@
             <div class="agenda-row__status"><span class="price free">Gratuito</span></div>
             <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
-          <a class="agenda-row" data-cat="dinamica" data-month="dez" data-slug="2027-12-10-dip-dinamica-interassistencial-de-paracirurgia" href="/pages/dinamica.html?loc=poa">
+          <a class="agenda-row" data-cat="dinamica" data-month="dez" data-slug="2027-12-03-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>dez</b><strong>03</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="dez" data-slug="2027-12-03-dip-dinamica-interassistencial-de-paracirurgia-sao-paulo" href="/pages/dinamica.html?loc=sp">
+            <div class="agenda-row__date"><b>dez</b><strong>03</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · São Paulo</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> São Paulo - SP</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="dez" data-slug="2027-12-10-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
             <div class="agenda-row__date"><b>dez</b><strong>10</strong><span>SEX</span></div>
             <div class="agenda-row__body">
               <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
-              <h3>DIP · Dinâmica Interassistencial de Paracirurgia</h3>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="dez" data-slug="2027-12-10-dip-dinamica-interassistencial-de-paracirurgia-porto-alegre" href="/pages/dinamica.html?loc=poa">
+            <div class="agenda-row__date"><b>dez</b><strong>10</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Porto Alegre</h3>
               <p></p>
             </div>
             <div class="agenda-row__meta">
               <span><svg aria-hidden="true"><use href="#pin"/></svg> Porto Alegre - RS</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="dez" data-slug="2027-12-17-dip-dinamica-interassistencial-de-paracirurgia-florianopolis" href="/pages/dinamica.html?loc=floripa">
+            <div class="agenda-row__date"><b>dez</b><strong>17</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Florianópolis</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Florianópolis - SC</span>
+              <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
+            </div>
+            <div class="agenda-row__status"><span class="price"></span></div>
+            <span class="agenda-row__arr">Ver detalhes <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="agenda-row" data-cat="dinamica" data-month="dez" data-slug="2027-12-17-dip-dinamica-interassistencial-de-paracirurgia-foz-do-iguacu" href="/pages/dinamica.html?loc=foz">
+            <div class="agenda-row__date"><b>dez</b><strong>17</strong><span>SEX</span></div>
+            <div class="agenda-row__body">
+              <div class="agenda-row__labels"><span class="agenda-tag dinamica">Dinâmica</span><span class="state">Em breve</span></div>
+              <h3>DIP · Dinâmica Interassistencial de Paracirurgia · Foz do Iguaçu</h3>
+              <p></p>
+            </div>
+            <div class="agenda-row__meta">
+              <span><svg aria-hidden="true"><use href="#pin"/></svg> Foz do Iguaçu - PR</span>
               <span><svg aria-hidden="true"><use href="#time"/></svg> Horário a confirmar</span>
             </div>
             <div class="agenda-row__status"><span class="price"></span></div>
@@ -730,33 +2060,6 @@
         </div>
       </div>
     </div>
-    <section class="destaques">
-      <div class="wrap">
-        <div class="destaques__head">
-          <div>
-            <div class="eyebrow"><span class="dot"></span>DESTAQUES &nbsp;·&nbsp; PRINCIPAIS EVENTOS</div>
-            <h2>Não perca estes.</h2>
-          </div>
-          <span class="specimen">Toque para ver na agenda →</span>
-        </div>
-        <div class="feat-grid">
-          <!-- CMS AGENDA FEATURED START -->
-          <button type="button" class="feat" data-year="2027" data-month="mar" data-slug="2027-03-19-parambulatorial" data-enddate="2027-03-21">
-            <div class="feat__tags"><span class="feat__cat">Imersão · Parambulatorial</span></div>
-            <h3>IECTO - Imersão em Ectoplasmia · Parambulatorial</h3>
-            <p>Imersão em Ectoplasmia Parambulatorial</p>
-            <div class="feat__foot"><span class="feat__date">19–21 MAR 2027</span><span class="feat__go">Ver na agenda →</span></div>
-          </button>
-          <button type="button" class="feat highlight" data-year="2027" data-month="ago" data-slug="2027-08-13-chamada-de-trabalhos-vi-encontro-de-enciclopedistas-da-conscienciologia" data-enddate="2027-08-15">
-            <div class="feat__tags"><span class="feat__cat">Chamada de Trabalhos</span><span class="feat__free">Gratuito</span></div>
-            <h3>Chamada de Trabalhos · VI Encontro de Enciclopedistas da Conscienciologia</h3>
-            <p>Valor Evolutivo da Enciclopédia da Conscienciologia — Integrando Agendas, Fortalecendo Vínculos. ENCYCLOSSAPIENS e ECTOLAB convidam pesquisadores a submeterem artigos (até 4.500 palavras) até 31/01/2027 para neologus@encyclossapiens.org. Resultado até 07/02/2027; trabalhos selecionados serão publicados na revista Neologus.</p>
-            <div class="feat__foot"><span class="feat__date">13–15 AGO 2027</span><span class="feat__go">Ver na agenda →</span></div>
-          </button>
-<!-- CMS AGENDA FEATURED END -->
-        </div>
-      </div>
-    </section>
     <section class="cta-band">
       <div class="wrap cta-band__inner">
         <h2>Encontre uma dinâmica na sua cidade.</h2>

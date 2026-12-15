@@ -17,6 +17,7 @@
   },
   "destaque": {
     "featured": true,
+    "featuredUntil": "2027-01-31",
     "featuredStyle": "highlight",
     "pinHome": true,
     "homeOrdem": 1,

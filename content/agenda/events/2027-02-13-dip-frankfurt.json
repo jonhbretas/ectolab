@@ -1,0 +1,15 @@
+{
+  "date": "2027-02-13",
+  "durationDays": 0,
+  "title": "DIP · Dinâmica Interassistencial de Paracirurgia · Frankfurt",
+  "status": "Em breve",
+  "card": {
+    "category": "dinamica",
+    "location": "Frankfurt - Alemanha",
+    "time": "Horário a confirmar"
+  },
+  "inscricao": {
+    "page": "/pages/dinamica.html?loc=alemanha",
+    "buttonLabel": "Ver detalhes"
+  }
+}

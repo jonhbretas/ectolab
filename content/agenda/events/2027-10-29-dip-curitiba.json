@@ -1,0 +1,15 @@
+{
+  "date": "2027-10-29",
+  "durationDays": 0,
+  "title": "DIP · Dinâmica Interassistencial de Paracirurgia · Curitiba",
+  "status": "Em breve",
+  "card": {
+    "category": "dinamica",
+    "location": "Curitiba - PR",
+    "time": "Horário a confirmar"
+  },
+  "inscricao": {
+    "page": "/pages/dinamica.html?loc=curitiba",
+    "buttonLabel": "Ver detalhes"
+  }
+}

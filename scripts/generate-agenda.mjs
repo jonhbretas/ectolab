@@ -77,19 +77,20 @@ function readEvents(models, eventTypes, today) {
 }
 
 function renderFeatured(events) {
-  // Não destaca eventos cuja data já passou (mesmo critério da Home).
-  const featured = events.filter((event) => event.featured && !isPast(event)).slice(0, 3);
+  const todayISO = todayUtc().toISOString().slice(0, 10);
+  const featured = events
+    .filter(e => e.featured && !isPast(e) && (!e.featuredUntil || e.featuredUntil >= todayISO))
+    .sort((a, b) => (a.featuredUntil || a.date).localeCompare(b.featuredUntil || b.date))
+    .slice(0, 3);
   return `${featuredStart}
 ${featured.map((event) => {
     const style = event.featuredStyle && event.featuredStyle !== 'default' ? ` ${event.featuredStyle}` : '';
-    const freeTag = event.free ? '<span class="feat__free">Gratuito</span>' : '';
-    const range = eventDateRange(event);
-    const endIso = range ? range.end.date.toISOString().slice(0, 10) : '';
-    return `          <button type="button" class="feat${escapeHtml(style)}" data-year="${escapeHtml(event.year)}" data-month="${escapeHtml(event.month)}" data-slug="${escapeHtml(event.slug)}" data-enddate="${endIso}">
-            <div class="feat__tags"><span class="feat__cat">${escapeHtml(event.featuredCategory || event.tag)}</span>${freeTag}</div>
-            <h3>${escapeHtml(event.title)}</h3>
-            <p>${escapeHtml(event.description)}</p>
-            <div class="feat__foot"><span class="feat__date">${escapeHtml(event.featuredDate || formatFeaturedDate(event))}</span><span class="feat__go">Ver na agenda →</span></div>
+    const endIso = event.featuredUntil || eventDateRange(event).end.date.toISOString().slice(0, 10);
+    const date = event.featuredDate || (event.featuredUntil ? `Até ${formatFeaturedDate({date: endIso})}` : formatFeaturedDate(event));
+    return `          <button type="button" class="feat${escapeHtml(style)}" data-slug="${escapeHtml(event.slug)}" data-enddate="${escapeHtml(endIso)}">
+            <span class="feat__date">${escapeHtml(date)}</span>
+            <span class="feat__title">${escapeHtml(event.tituloHome || event.title)}</span>
+            <svg aria-hidden="true"><use href="#arrow"/></svg>
           </button>`;
   }).join('\n')}
 ${featuredEnd}`;
@@ -118,7 +119,11 @@ ${controls.filter(t => usedCategories.has(t.value)).map(t => `              <opt
 
 function renderRow(event) {
   const rowPast = isPast(event) ? ' is-past' : '';
-  const stateClass = event.status === 'Inscrições Abertas' ? 'state open' : event.status === 'Vagas preenchidas' ? 'state closed' : 'state';
+  const stateClass = {
+    'Inscrições Abertas': 'state open',
+    'Vagas preenchidas': 'state closed',
+    'Data a confirmar': 'state pending',
+  }[event.status] || 'state';
   const priceClass = event.free ? 'price free' : 'price';
 
   const rowDate = formatRowDate(event);
