@@ -23,20 +23,25 @@
   </svg>
   <main>
     <header class="schedule-hero">
+      <div class="atmosphere" aria-hidden="true"></div>
       <svg class="weave" viewBox="0 0 880 240" preserveAspectRatio="none" aria-hidden="true">
         <defs>
-          <linearGradient id="thread"><stop stop-color="#41c6d9" stop-opacity="0"/><stop offset=".48" stop-color="#66dceb"/><stop offset="1" stop-color="#39aabe" stop-opacity=".35"/></linearGradient>
+          <linearGradient id="thread">
+            <stop offset=".15" stop-color="var(--teal-glow)" stop-opacity="0"/>
+            <stop offset=".55" stop-color="var(--teal-glow)" stop-opacity=".34"/>
+            <stop offset="1" stop-color="var(--teal)" stop-opacity=".12"/>
+          </linearGradient>
         </defs>
         <g id="threads" fill="none" stroke="url(#thread)" stroke-width=".85"></g>
         <path d="M0 233 C320 245 380 -135 880 124" stroke="url(#thread)" fill="none"/>
-        <g fill="#ffc055"><circle cx="337" cy="99" r="4"/><circle cx="741" cy="65" r="3"/></g>
+        <g fill="var(--orange)"><circle cx="337" cy="99" r="4"/><circle cx="741" cy="65" r="3"/></g>
       </svg>
       <div class="wrap">
         <div>
           <nav aria-label="Caminho da página"><a href="/index.html">Ectolab</a><a href="/pages/atividades.html">Atividades</a><span>Agenda</span></nav>
-          <h1>Agenda de atividades<span>.</span></h1>
+          <h1>Agenda de <em>atividades</em><span>.</span></h1>
         </div>
-        <button id="download" aria-haspopup="dialog">
+        <button id="download" class="btn glass" aria-haspopup="dialog">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4"/></svg>
           Baixar agenda
         </button>
