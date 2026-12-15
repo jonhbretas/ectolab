@@ -19,11 +19,11 @@ const events = all('.agenda-row').map(row => ({
   city: row.dataset.cat === 'dinamica' ? row.querySelector('.agenda-row__meta span').textContent.trim() : '',
   group: groups.includes(row.dataset.cat) ? row.dataset.cat : 'cursos',
   free: !!row.querySelector('.price.free'),
-  text: normalize(row.textContent),
+  text: normalize(row.textContent + (row.dataset.cat === 'dinamica' ? ' Dinâmica Interassistencial de Paracirurgia' : '')),
 }));
 const years = [...new Set(events.map(e => e.year))].sort();
 const params = new URLSearchParams(location.search);
-const focusSlug = params.get('focus');
+const focusSlug = params.get('focus')?.replace('-dip-dinamica-interassistencial-de-paracirurgia', '-dip');
 // Antes da escala nacional, os links de Porto Alegre não incluíam a cidade.
 const target = events.find(e => e.row.dataset.slug === focusSlug)
   || events.find(e => e.row.dataset.slug === focusSlug + '-porto-alegre');

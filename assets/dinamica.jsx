@@ -6,46 +6,46 @@ import ReactDOM from 'react-dom/client';
 const DIP_LOCATIONS = {
   poa: {
     name: "Porto Alegre (RS)", title: "DIP em Porto Alegre (RS)",
-    time: "A confirmar", local: "Porto Alegre, RS"
+    time: "19h às 22h", local: "Porto Alegre, RS · Endereço a confirmar"
   },
   alemanha: {
     name: "Alemanha", title: "DIP na Alemanha", vagas: "Poucas vagas",
-    time: "12h00 – 17h00",
+    time: "12h às 17h",
     local: "Ibis Hotel Frankfurt Messe West – Breitenbachstrabe 7, 60487 Frankfurt com o U-Bahn U6 e U7 até “Industriehof”.",
     price: "€ 25,00", contact: "(+49) 176 6111-3114"
   },
   portugal: {
     name: "Portugal", title: "DIP em Portugal", vagas: "Poucas vagas",
     places: [
-      { subtitle: "Porto – Sta M da Feira", city: "Porto", time: "12h00 às 17h00", price: "€ 25,00" },
-      { subtitle: "Madalena (Açores) – Ilha do Pico", city: "Ilha do Pico", time: "12h00 às 17h00", local: "Auditório Municipal da Madalena – Rua 8 de Março 9950-332, Madalena, Ilha do Pico – Açores.", contact: "+351 919452388", price: "€ 25,00" }
+      { subtitle: "Porto – Sta M da Feira", city: "Porto", time: "12h às 17h", price: "€ 25,00" },
+      { subtitle: "Madalena (Açores) – Ilha do Pico", city: "Ilha do Pico", time: "12h às 17h", local: "Auditório Municipal da Madalena – Rua 8 de Março 9950-332, Madalena, Ilha do Pico – Açores.", contact: "+351 919452388", price: "€ 25,00" }
     ]
   },
   brasilia: {
     name: "Brasília (DF)", title: "DIP em Brasília (DF)", vagas: "Poucas vagas",
-    time: "19h00 – 22h00",
+    time: "19h às 22h",
     local: "Ed. Embassy Tower, Sala 525 SRTVS, Bloco K – Asa Sul, Brasília/DF",
     price: "R$ 90,00", contact: "(61) 98282-0111", link: "www.cursosonline.iipc.org"
   },
   curitiba: {
     name: "Curitiba (PR)", title: "DIP em Curitiba (PR)", vagas: "Somente 40 vagas",
-    time: "18h30 – 22h00",
+    time: "19h às 22h",
     local: "Ed. Gallery, Rua Visconde de Nácar, 1505, Piso L – Centro, Curitiba / PR",
     price: "R$ 95,00", link: "store.conscienciologia.org.br/?produto=cursos&q=dinamica+curitiba"
   },
   floripa: {
     name: "Florianópolis (SC)", title: "DIP em Florianópolis (SC)", vagas: "Poucas vagas",
-    time: "19h00 às 22h00",
+    time: "19h às 22h",
     local: "Sala da Orthocognitivus – Av. Rio Branco, nº 380, Sala 602 – Ed. Barra Sul, Centro – Florianópolis",
     price: "R$ 90,00", link: "orthocognitivus.org/loja"
   },
   foz: {
     name: "Foz do Iguaçu (PR)", title: "DIP em Foz do Iguaçu (PR)", vagas: "",
-    time: "19h00 – 22h00",
+    time: "19h às 22h",
     local: "CEAC – Polo Discernimentum. Av. Felipe Wandscheer, 5511 – Bairro Cognópolis – Foz do Iguaçu, PR",
     price: "R$ 40,00 (avulso)",
     recomenda: [
-      "Aos participantes de primeira vez, indicamos a chegada com pelo menos 30 minutos de antecedência para orientações específicas.",
+      "Na primeira participação, chegue às 18h15 para receber as orientações iniciais.",
       "Prepare-se para ficar 2 horas em ambiente fechado e na penumbra durante os experimentos.",
       "Utilize roupas confortáveis, preferencialmente claras. Traga agasalho/manta, devido à baixa temperatura.",
       "Evite uso de produtos perfumados e sapatos de salto alto.",
@@ -55,13 +55,13 @@ const DIP_LOCATIONS = {
   },
   rj: {
     name: "Rio de Janeiro (RJ)", title: "DIP no Rio de Janeiro (RJ)", vagas: "Poucas vagas",
-    time: "19h00 – 22h00",
+    time: "19h às 22h",
     local: "Av. Nossa Sra. de Copacabana, 919 – Sala 201 – Copacabana – RJ",
     price: "R$ 90,00", contact: "(22) 9 9224-7211", link: "store.conscienciologia.org.br"
   },
   sp: {
     name: "São Paulo (SP)", title: "DIP em São Paulo", vagas: "Somente 35 vagas",
-    time: "19h15 – 22h00 (Chegar até 19:10)",
+    time: "19h às 22h",
     local: "Policons São Paulo – Rua Estela, 515 – Bloco F – CJ161 – Bairro Paraíso. São Paulo – SP",
     price: "R$ 90,00", contact: "+55 (11) 99777-9616", email: "policonssp@policonssp.org"
   }
@@ -70,9 +70,12 @@ const DIP_LOCATIONS = {
 function App() {
   // Define a cidade via parâmetro da URL (ex: ?loc=sp)
   const urlParams = new URLSearchParams(window.location.search);
-  const locCode = Object.hasOwn(DIP_LOCATIONS, urlParams.get('loc')) ? urlParams.get('loc') : 'foz';
+  const location = document.body.dataset.location || urlParams.get('loc');
+  const locCode = Object.hasOwn(DIP_LOCATIONS, location) ? location : 'foz';
   const data = DIP_LOCATIONS[locCode];
-  const dates = eventos.filter(e => e.category === 'dinamica' && e.page === `/pages/dinamica.html?loc=${locCode}`);
+  const dates = eventos.filter(e => e.category === 'dinamica' &&
+    (e.page === `/pages/dinamica.html?loc=${locCode}` || (locCode === 'poa' && e.page === '/pages/dip-porto-alegre.html')));
+  const arrival = ['alemanha','portugal'].includes(locCode) ? '11h15 às 11h30' : '18h15 às 18h30';
 
   return (
     <>
@@ -85,6 +88,12 @@ function App() {
             <div>
               <div className="eyebrow"><span className="dot"></span>ATIVIDADE PRESENCIAL</div>
               <h1 className="h1" style={{ marginTop: 16 }}>{data.title}</h1>
+              {locCode === 'poa' && (
+                <div className="prose" style={{marginLeft:0}}>
+                  <p className="lede">Em 2027, a DIP em Porto Alegre acontece uma sexta-feira por mês, de março a dezembro. Chegue entre 18h15 e 18h30 para o início às 19h.</p>
+                  <a className="link-arrow" href="/pages/agenda.html?grupo=dinamica&ano=2027&cidade=Porto+Alegre+-+RS">Ver Porto Alegre na agenda →</a>
+                </div>
+              )}
               {data.vagas && <div className="tag soft" style={{ marginTop: 16 }}>{data.vagas}</div>}
               
               {data.recomenda && (
@@ -97,7 +106,7 @@ function App() {
               <div className="prose" style={{ marginTop: 40, marginLeft: 0 }}>
                 <h3>O que a DIP pretende?</h3>
                 <p>A paracirurgia é uma intervenção energética de caráter paraterapêutico que visa realizar desbloqueios psicossomáticos e reestabelecer o bem-estar e a saúde das consciências intrafísicas e extrafísicas assistidas tendo por base o ectoplasma.</p>
-                <p>Aqueles que desejam aprimorar seu parapsiquismo participando da DIP presencialmente como doadores de energia e/ou acopladores podem se inscrever em nossa loja.</p>
+                <p>{locCode === 'poa' ? 'Para participar presencialmente, consulte a equipe da Ectolab sobre o endereço, o valor e as inscrições.' : 'Aqueles que desejam aprimorar seu parapsiquismo participando da DIP presencialmente como doadores de energia e/ou acopladores podem se inscrever em nossa loja.'}</p>
 
                 <h3>Pré-requisito</h3>
                 <p>Estar familiarizado com a técnica de mobilização das energias e instalação do estado vibracional.</p>
@@ -117,6 +126,7 @@ function App() {
                         <div className="col gap-12">
                           <DateBoxes dates={dates.filter(e => e.local.split(' - ')[0] === place.city)} />
                           {place.time && <InfoRow label="Horário" val={place.time} />}
+                          <InfoRow label="Chegada" val={arrival} />
                           {place.local && <InfoRow label="Local" val={place.local} />}
                           {place.contact && <InfoRow label="Contato" val={<ContactLink phone={place.contact} city={data.name} />} />}
                           {place.price && <InfoRow label="Valor" val={place.price} />}
@@ -127,7 +137,8 @@ function App() {
                 ) : (
                   <div className="col gap-16">
                     <DateBoxes dates={dates} />
-                    {data.time && <InfoRow label="Horário" val={data.time} />}
+                    <InfoRow label={locCode === 'poa' ? 'Início' : 'Horário'} val={data.time} />
+                    <InfoRow label="Chegada" val={arrival} />
                     {data.local && <InfoRow label="Local" val={data.local} />}
                     {data.contact && <InfoRow label="Contato" val={<ContactLink phone={data.contact} city={data.name} />} />}
                     {data.email && <InfoRow label="E-mail" val={data.email} />}
@@ -204,7 +215,7 @@ function InfoRow({ label, val }) {
 function DateBoxes({ dates }) {
   const [expanded, setExpanded] = React.useState(false);
   if (!dates.length) return <InfoRow label="Datas" val="Sem datas previstas" />;
-  const shown = expanded ? dates : dates.slice(0, 6);
+  const shown = expanded || dates.length <= 10 ? dates : dates.slice(0, 6);
   return (
     <div style={{borderBottom:'1px dashed rgba(255,255,255,0.2)',paddingBottom:14}}>
       <div className="specimen" style={{color:'var(--gold)',marginBottom:10}}>Próximas DIPs</div>
@@ -216,7 +227,7 @@ function DateBoxes({ dates }) {
           </span>
         ))}
       </div>
-      {dates.length > 6 && (
+      {dates.length > 10 && (
         <button type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}
           style={{background:'none',border:0,padding:'10px 0 0',color:'inherit',textDecoration:'underline'}}>
           {expanded ? 'Mostrar menos datas' : `Ver todas as ${dates.length} datas`}

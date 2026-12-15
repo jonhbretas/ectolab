@@ -38,7 +38,7 @@ const TOTAL_CIDADES = COUNTRIES.reduce((acc, c) => acc + c.cities.length, 0);
 function LocationCard({ city }) {
   return (
     <a
-      href={`/pages/dinamica.html?loc=${city.loc}`}
+      href={city.loc === 'poa' ? '/pages/dip-porto-alegre.html' : `/pages/dinamica.html?loc=${city.loc}`}
       className="card"
       style={{ padding: 24, textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column' }}
     >
